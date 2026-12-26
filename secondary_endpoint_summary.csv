@@ -1,0 +1,19 @@
+quantity,value,n,detail
+reversal_raw_to_decl,0.322981,161,52
+reversal_raw_to_meas,0.312102,157,49
+reversal_null_mean,0.262480,20000,sd=0.028943
+reversal_null_p,0.026799,20000,one-sided
+ceiling_full_S-raw_s6_applied,0.788820,161,excluded=0
+ceiling_full_S-raw_s6_absent,0.788820,161,excluded=0
+ceiling_core_S-raw_s6_applied,1.000000,23,avb3/avb5 excluded=0
+ceiling_core_S-raw_s6_absent,1.000000,23,avb3/avb5 excluded=0
+ceiling_full_S-decl_s6_applied,0.658385,161,excluded=0
+ceiling_full_S-decl_s6_absent,0.658385,161,excluded=0
+ceiling_core_S-decl_s6_applied,0.565217,23,avb3/avb5 excluded=0
+ceiling_core_S-decl_s6_absent,0.565217,23,avb3/avb5 excluded=0
+ceiling_full_S-meas_s6_applied,0.656051,157,excluded=4
+ceiling_full_S-meas_s6_absent,0.639752,161,excluded=4
+ceiling_core_S-meas_s6_applied,0.590909,22,avb3/avb5 excluded=1
+ceiling_core_S-meas_s6_absent,0.565217,23,avb3/avb5 excluded=1
+ceiling_null_mean,0.588677,2000,95th=0.627329
+ceiling_null_p_Sdecl,0.003498,2000,one-sided

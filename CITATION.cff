@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this package, please cite the paper it accompanies."
+title: "integrin-precision-audit: data, code and frozen protocol for a per-pair precision audit of a published integrin selectivity matrix"
+abstract: >-
+  Data, analysis code, the pre-specified protocol frozen with SHA-256 hashes, the
+  result files behind every table and figure, the deviations log and the random
+  seeds for a per-pair precision audit of the RGD-binding integrin selectivity
+  matrix of Kapp et al. (2017).
+type: software
+authors:
+  - family-names: Chen
+    given-names: Teng-Ruei
+    orcid: "https://orcid.org/0000-0001-8995-334X"
+    affiliation: "Krixvon, Taipei, Taiwan"
+license: MIT
+keywords:
+  - integrins
+  - selectivity
+  - measurement error
+  - minimum detectable ratio
+  - benchmark auditing
+  - reproducibility
+references:
+  - type: article
+    title: "A comprehensive evaluation of the activity and selectivity profile of ligands for RGD-binding integrins"
+    authors:
+      - family-names: Kapp
+        given-names: "Tobias G."
+    journal: "Scientific Reports"
+    volume: 7
+    year: 2017
+    doi: "10.1038/srep39805"
+    notes: "Source of the transcribed matrix; CC BY 4.0."
