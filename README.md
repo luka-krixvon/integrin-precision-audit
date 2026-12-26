@@ -3,7 +3,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)
 ![Python](https://img.shields.io/badge/python-3.11-blue.svg)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25644151.svg)](https://doi.org/10.5281/zenodo.25644151)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25646852.svg)](https://doi.org/10.5281/zenodo.25646852)
 <!-- 期刊錄取後補：[![Published](https://img.shields.io/badge/published-VENUE%20YEAR-blue.svg)](https://doi.org/DOI) -->
 
 Data and code for a precision audit of the RGD-binding integrin selectivity matrix published by
