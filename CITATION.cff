@@ -13,13 +13,13 @@ authors:
     orcid: "https://orcid.org/0000-0001-8995-334X"
     affiliation: "Krixvon, Taipei, Taiwan"
 license: MIT
-version: "1.0.3"
+version: "1.0.4"
 date-released: "2026-12-26"
-doi: "10.5281/zenodo.25648188"
+doi: "10.5281/zenodo.25644151"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25644151"
-    description: "Concept DOI, resolving to the latest version."
+    description: "Concept DOI, cited above; it resolves to the latest version. Zenodo also mints a DOI for each version, listed on the record page."
 repository-code: "https://github.com/luka-krixvon/integrin-precision-audit"
 keywords:
   - integrins
