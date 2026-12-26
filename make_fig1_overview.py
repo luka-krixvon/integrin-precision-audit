@@ -122,7 +122,7 @@ ax.set_yticks([0, 20, 40]); ax.set_yticklabels(["0", "20", "40%"], fontsize=6.2)
 ax.tick_params(length=2, width=.6)
 ax.set_xlabel("threshold", fontsize=6.2, labelpad=1.5)
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
-cap(XS[4], TITLES[4], f"best case still {rA[int(np.argmin(rA))]:.1f}% wrong;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are discarded signal", DISCARD)
+cap(XS[4], TITLES[4], f"best case still {rA[int(np.argmin(rA))]:.2f}% wrong;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are discarded signal", DISCARD)
 
 fig.add_artist(Rectangle((.045, .035), .907, .001, color="#d1d5db", lw=0))
 fig.text(.5, -.035, "A fixed fold-change rule does not filter out noise here. It filters out signal.",

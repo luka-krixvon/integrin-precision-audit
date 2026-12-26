@@ -122,16 +122,16 @@ seg((LX + .022, .892), (LX + LW - .022, .892), c=POST, lw=.6)
 ax.text(LX + .022, .874, "Frozen and hashed before execution", fontsize=6.9,
         weight="bold", color=INK, va="top")
 node(LX + .022, .850, LW - .044, ["MDR permuted across pairs", "20,000 draws × 4 curves",
-     "3 statistics, 12 p-values · Bonferroni 0.0042"], "Permutation null", fs=7.1, sfs=6.2)
+     "3 statistics, 12 one-sided p-values"], "Permutation null", fs=7.1, sfs=6.2)
 node(LX + .022, .715, LW - .044, ["exact σ · n = 3 · bootstrap by ligand",
      "censored set · first-table subset", "tie conventions · SEM reading"],
      "Sensitivity, 7 pre-specified", fs=7.1, sfs=6.2)
-ax.text(LX + .022, .580, "Added after the freeze, logged", fontsize=6.9,
+ax.text(LX + .022, .580, "Added after the freeze, logged (incl. Bonferroni 0.0042)", fontsize=6.9,
         weight="bold", color=POST, va="top")
-node(LX + .022, .556, LW - .044, ["r = 0 to 0.659", "fixed-threshold rates do not fall"],
+node(LX + .022, .556, LW - .044, ["r = 0 to 0.659", "rates at 3x and 10x do not fall"],
      "Correlated-error scan", ec=POST, fs=7.1, sfs=6.2)
-node(LX + .022, .440, LW - .044, ["three scales the source licenses",
-     "how many directions flip between them", "all 720 subtype orderings enumerated"],
+node(LX + .022, .440, LW - .044, ["defined in the protocol, first computed before it",
+     "recomputed after the freeze; 720 subtype orderings enumerated"],
      "Secondary endpoint", ec=POST, fs=7.1, sfs=6.2)
 ax.text(LX + LW/2, .316, "marked as post-freeze wherever reported",
         ha="center", va="center", fontsize=6.4, color=POST, style="italic")

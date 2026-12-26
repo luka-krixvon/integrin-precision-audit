@@ -39,8 +39,11 @@ W("# Supplementary Material")
 W("")
 W("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24")
 W("")
-W("> 本檔由 `build_supplementary.py` 從結果 CSV 自動產生，**無手打數字**。")
-W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S8）；標 **[凍結後新增]** 者為偏離紀錄第 6、7 筆，見 `DEVIATIONS.md`。")
+W("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
+  "正文中三個說明性數字為人工填入，不在任何結果檔內：翻轉集與 10× 過嚴集的**交集 21 對**、"
+  "以及**各有 31 對**不在對方集合。這三個數字出自一次性的集合比對，該比對不在已存放的腳本內；"
+  "兩個集合本身可由 `secondary_endpoint.py` 與 `mdr_per_pair_P-sig.csv` 重建。")
+W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S10）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9 筆，見 `DEVIATIONS.md`。")
 W("")
 W("---")
 W("")
@@ -49,17 +52,20 @@ W("")
 W("完整逐對資料見 `mdr_per_pair_P-sig.csv` 與 `mdr_per_pair_P-power.csv`"
   "（欄位：`frame`, `a`, `b`, `ratio`, `mdr`）。")
 W("")
-W("| 判準 | 框架 | 配對數 | MDR 最小 | 第一四分位 | **中位** | 第三四分位 | 最大 |")
-W("|---|---|---|---|---|---|---|---|")
+W("| 判準 | 框架 | 配對數 | MDR 最小 | 第一四分位 | **中位** | 第三四分位 | 最大 | **低於 MDR** |")
+W("|---|---|---|---|---|---|---|---|---|")
 for crit in ("P-sig", "P-power"):
     rows = R(f"mdr_per_pair_{crit}.csv")
     for fr in ("A", "B"):
-        m = sorted(float(x["mdr"]) for x in rows if x["frame"] == fr)
+        sub = [x for x in rows if x["frame"] == fr]
+        m = sorted(float(x["mdr"]) for x in sub)
         q = st.quantiles(m, n=4)
+        below = sum(1 for x in sub if float(x["ratio"]) < float(x["mdr"]))
         W(f"| {crit} | {fr} | {len(m)} | {m[0]:.3f} | {q[0]:.3f} | **{st.median(m):.3f}** "
-          f"| {q[2]:.3f} | {m[-1]:.3f} |")
+          f"| {q[2]:.3f} | {m[-1]:.3f} | **{below}/{len(sub)} = {below/len(sub)*100:.2f}%** |")
 W("")
 W("> 框架 A ＝ 同配體跨亞型（n = 161）；框架 B ＝ 同亞型跨配體（n = 1267）。")
+W("> **低於 MDR** ＝ 觀測比值小於該配對 MDR 的對數，即該配對的差異小到連自己回報的離散度都分辨不出；`PROTOCOL.md` 第 214、230 行要求兩套判準都報。")
 W("> 框架 C（恰一格設限）**不適用**：89 個設限格**全部沒有 sd**，無從估 MDR（`DEVIATIONS.md` 第 4 筆）。")
 W("")
 W("---")
@@ -224,7 +230,8 @@ for s, d in [("`permutation_null.py`", "Table S4、`null_band_*.csv`"),
              ("`sensitivity.py`", "Table S5、S5b"),
              ("`r_scan.py`", "**Table S6、S7**（偏離第 7 筆）"),
              ("`secondary_endpoint.py`", "**Table S8、S9**、`secondary_endpoint_summary.csv`"),
-             ("`build_supplementary.py`", "本檔")]:
+             ("`build_supplementary.py`", "本檔的中文母版"),
+             ("`build_supplementary_en.py`", "本檔（由中文母版譯出）")]:
     W(f"| {s} | {d} |")
 W("")
 W("### 來源資料")

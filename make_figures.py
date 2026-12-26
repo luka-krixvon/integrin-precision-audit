@@ -139,9 +139,9 @@ for x, st in ((3, "--"), (10, ":")):
 iA, iB = int(np.argmin(rateA)), int(np.argmin(rateB))
 for i, r_, c in ((iA, rateA, FA), (iB, rateB, FB)):
     ax.plot(T[i], r_[i], "o", ms=3.6, color=c, zorder=5)
-ax.annotate(f"{rateA[iA]:.1f}%", (T[iA], rateA[iA]), (3.5, 3.0), fontsize=6.4, color=FA,
+ax.annotate(f"{rateA[iA]:.2f}%", (T[iA], rateA[iA]), (3.5, 3.0), fontsize=6.4, color=FA,
             arrowprops=dict(arrowstyle="-", lw=.5, color=FA))
-ax.annotate(f"{rateB[iB]:.1f}%", (T[iB], rateB[iB]), (2.0, 20.0), fontsize=6.4, color=FB,
+ax.annotate(f"{rateB[iB]:.2f}%", (T[iB], rateB[iB]), (2.0, 20.0), fontsize=6.4, color=FB,
             arrowprops=dict(arrowstyle="-", lw=.5, color=FB))
 ax.text(3.15, 45.5, "3-fold", fontsize=6.3, color=DISCARD)
 ax.text(8.1, 45.5, "10-fold", fontsize=6.3, color=DISCARD)

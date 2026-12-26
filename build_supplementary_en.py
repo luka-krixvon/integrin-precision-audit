@@ -11,18 +11,29 @@ src = io.open(os.path.join(H, "SUPPLEMENTARY.md"), encoding="utf-8").read()
 T = [
  ("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24",
   "Supplementary material for *What can a published selectivity matrix resolve on its own terms?*"),
- ("> 本檔由 `build_supplementary.py` 從結果 CSV 自動產生，**無手打數字**。",
-  "> Every value in this file is read from the result files by `build_supplementary.py`, which writes "
-  "the Chinese master; `build_supplementary_en.py` then renders this English version from it by a "
-  "fixed string map. Neither step types a value by hand. Both scripts are deposited."),
- ("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S8）；標 **[凍結後新增]** 者為偏離紀錄第 6、7 筆，見 `DEVIATIONS.md`。",
+ ("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
+  "正文中三個說明性數字為人工填入，不在任何結果檔內：翻轉集與 10× 過嚴集的**交集 21 對**、"
+  "以及**各有 31 對**不在對方集合。這三個數字出自一次性的集合比對，該比對不在已存放的腳本內；"
+  "兩個集合本身可由 `secondary_endpoint.py` 與 `mdr_per_pair_P-sig.csv` 重建。",
+  "> Every value in the tables of this file is read from the result files by `build_supplementary.py`, "
+  "which writes the Chinese master; `build_supplementary_en.py` then renders this English version from "
+  "it by a fixed string map. Both scripts are deposited. Three numbers in the prose were entered by hand "
+  "and are held in no result file: the **21 pairs** in the intersection of the reversal set and the "
+  "over-strict set at 10-fold, and the **31 pairs** unique to each. They come from a one-off set "
+  "comparison that is not among the deposited scripts; the two sets themselves can be rebuilt from "
+  "`secondary_endpoint.py` and `mdr_per_pair_P-sig.csv`."),
+ ("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S10）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9 筆，見 `DEVIATIONS.md`。",
   "> Items marked **[frozen]** follow the protocol frozen before execution (hash prefixes in S10); items marked **[post-freeze]** were added afterwards and are entries 6, 7 and 9 of the deviations log."),
  ("## Table S1　逐對最小可偵測比值（MDR）的分布　**[凍結]**",
   "## Table S1. Distribution of the per-pair minimum detectable ratio (MDR) **[frozen]**"),
  ("完整逐對資料見 `mdr_per_pair_P-sig.csv` 與 `mdr_per_pair_P-power.csv`（欄位：`frame`, `a`, `b`, `ratio`, `mdr`）。",
   "Per-pair values are in `mdr_per_pair_P-sig.csv` and `mdr_per_pair_P-power.csv` (columns: `frame`, `a`, `b`, `ratio`, `mdr`)."),
- ("| 判準 | 框架 | 配對數 | MDR 最小 | 第一四分位 | **中位** | 第三四分位 | 最大 |",
-  "| Criterion | Frame | Pairs | MDR min | Q1 | **Median** | Q3 | Max |"),
+ ("| 判準 | 框架 | 配對數 | MDR 最小 | 第一四分位 | **中位** | 第三四分位 | 最大 | **低於 MDR** |",
+  "| Criterion | Frame | Pairs | MDR min | Q1 | **Median** | Q3 | Max | **Below MDR** |"),
+ ("> **低於 MDR** ＝ 觀測比值小於該配對 MDR 的對數，即該配對的差異小到連自己回報的離散度都分辨不出；`PROTOCOL.md` 第 214、230 行要求兩套判準都報。",
+  "> **Below MDR** is the number of pairs whose observed ratio falls short of their own MDR: the "
+  "difference is too small to be told from none by the dispersion the source itself reports. "
+  "`PROTOCOL.md` lines 214 and 230 require this count under both criteria."),
  ("> 框架 A ＝ 同配體跨亞型（n = 161）；框架 B ＝ 同亞型跨配體（n = 1267）。",
   "> Frame A = same ligand, different subtypes (n = 161); frame B = same subtype, different ligands (n = 1267)."),
  ("> 框架 C（恰一格設限）**不適用**：89 個設限格**全部沒有 sd**，無從估 MDR（`DEVIATIONS.md` 第 4 筆）。",
@@ -138,7 +149,10 @@ T = [
   "| `r_scan.py` | **Tables S6 and S7** (deviation 7) |"),
  ("| `secondary_endpoint.py` | **Table S8、S9**、`secondary_endpoint_summary.csv` |",
   "| `secondary_endpoint.py` | **Tables S8 and S9** and `secondary_endpoint_summary.csv` |"),
- ("| `build_supplementary.py` | 本檔 |", "| `build_supplementary.py` | This file |"),
+ ("| `build_supplementary.py` | 本檔的中文母版 |",
+  "| `build_supplementary.py` | The Chinese master this file is rendered from |"),
+ ("| `build_supplementary_en.py` | 本檔（由中文母版譯出） |",
+  "| `build_supplementary_en.py` | This file, rendered from that master |"),
  ("### 來源資料", "### Source data"),
  ("| 項目 | 內容 |", "| Item | Value |"),
  ("| 來源 | Kapp et al. 2017, *Sci Rep* 7:39805, DOI 10.1038/srep39805（CC BY 4.0）|",
@@ -156,5 +170,9 @@ src = re.sub(r"\n(\*\*O-12[^\n]*)\n", r"\n\1\n", src)
 left = re.findall(r"[^\n]*[\u3000-\u9fff\uff00-\uffef][^\n]*", src)
 if left:
     print("🔴 未譯：", *left[:12], sep="\n  "); sys.exit(1)
-io.open(os.path.join(H, "SUPPLEMENTARY_en.md"), "w", encoding="utf-8").write(src)
-print("✅ SUPPLEMENTARY_en.md")
+# 工作區有 submission/ 就寫那裡；公開包沒有，寫在包根目錄。兩邊都能直接跑。
+OUT = (os.path.join(H, "submission", "04_supplementary.md")
+       if os.path.isdir(os.path.join(H, "submission"))
+       else os.path.join(H, "SUPPLEMENTARY_en.md"))
+io.open(OUT, "w", encoding="utf-8").write(src)
+print("✅ %s（英文，數字與中文版同源）" % os.path.relpath(OUT, H))

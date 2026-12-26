@@ -89,7 +89,7 @@ Python 3.11 with `numpy`, `pandas` and `matplotlib`. Nothing else. The results s
 produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; see
 `requirements.txt`.
 
-    shasum -a 256 -c DISTRIBUTION.sha256   # all but .gitignore, .zenodo.json and the list itself
+    shasum -a 256 -c DISTRIBUTION.sha256   # every deposited file except the list itself
     shasum -a 256 -c PROTOCOL.sha256       # the frozen record; one entry will not match, see below
 
     python compute_mdr_curve.py          # per-pair MDR and the four curves
