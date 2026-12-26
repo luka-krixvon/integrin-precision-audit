@@ -43,7 +43,7 @@ Y0, H = .30, .50                      # 五個小圖共用的垂直位置
 W = .139                              # 小圖寬
 XS = [.045, .237, .429, .621, .813]   # 五站起點
 TITLES = ["A published matrix", "One difference", "Can it be resolved?",
-          "All 1,428 pairs", "Every threshold"]
+          "All 161 same-ligand pairs", "Every threshold"]
 
 def cap(x, t, sub, c=INK):
     fig.text(x + W/2, Y0 + H + .105, t, ha="center", va="bottom", fontsize=7.6,

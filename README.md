@@ -3,7 +3,7 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
 ![Data: CC BY 4.0](https://img.shields.io/badge/Data-CC%20BY%204.0-lightgrey.svg)
 ![Python](https://img.shields.io/badge/python-3.11-blue.svg)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25644152.svg)](https://doi.org/10.5281/zenodo.25644152)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25644151.svg)](https://doi.org/10.5281/zenodo.25644151)
 <!-- 期刊錄取後補：[![Published](https://img.shields.io/badge/published-VENUE%20YEAR-blue.svg)](https://doi.org/DOI) -->
 
 Data and code for a precision audit of the RGD-binding integrin selectivity matrix published by
@@ -17,8 +17,9 @@ Runs on a laptop in under two minutes. No GPU, no network access.
 
 ## TL;DR
 
-Each pair of cells gets a **minimum detectable ratio (MDR)**, computed from the dispersion reported
-for those two cells. If the observed ratio clears the MDR, the difference is resolvable. We then
+Each pair of cells for which both cells report a dispersion gets a **minimum detectable ratio
+(MDR)**, computed from those two dispersions. Of the 204 cells, 115 carry one; the remaining 89 are
+censored at the assay ceiling. If the observed ratio clears the MDR, the difference is resolvable. We then
 check fixed fold-change thresholds against that verdict.
 
 | | frame A (same ligand, across subtypes) | frame B (same subtype, across ligands) |
@@ -43,12 +44,14 @@ the best value still misclassifies several per cent: 4.35% at 2× in frame A und
 tuned this way is therefore not independent evidence. It is a restatement of the precision
 distribution.
 
-**Where the evidence is weak, it is weak.** Twelve one-sided permutation tests were pre-specified.
+**Where the evidence is weak, it is weak.** Three statistics were computed on each of four curves, giving twelve reported one-sided
+permutation p-values.
 One falls below 0.05 before correction: the depth of the frame B curve under P-sig, at p = 0.011.
 None survives the Bonferroni threshold of 0.0042. Bootstrap resampling by ligand puts the 95%
 interval for the depth of the frame A curve under P-power at 0.00 to 4.79, which includes zero. It
 is the only one of the four intervals that does. The paper's claim rests on the level of the curves
-and on the one-directional error, not on the depth or position of any minimum.
+and on the error running almost entirely in one direction, not on the depth or position of any
+minimum.
 
 **Correlated errors do not close the gap.** The MDR assumes the two measurement errors are
 independent. Recomputing at measured correlations between co-reported values raises the
@@ -72,10 +75,11 @@ for each of the six subtypes, taken from the Methods and Supplementary Informati
 paper. `secondary_endpoint.py` reads it.
 
 > **Header correction, 2026-12-24.** The comment header was corrected to describe the 45 checking
-> agents as independent language-model instances rather than as blind readers. The 205 data rows are
-> unchanged, byte for byte: the SHA-256 of the non-comment rows is
+> agents as independent language-model instances rather than as blind readers. The 204 data rows and
+> the column-name line are unchanged, byte for byte: the SHA-256 of those 205 non-comment lines is
 > `068d3dc8cd882c48a8f6d6114551b17905f5462f30a0a45aacc28d362ac3bcd5` before and after. The
-> whole-file hash recorded in `PROTOCOL.md` and `DEVIATIONS.md` (`497d034d…`, 16,080 bytes)
+> whole-file SHA-256 recorded in `DEVIATIONS.md` (`497d034d…`, 16,080 bytes; `PROTOCOL.md` records
+> the MD5 of the same file)
 > therefore no longer matches the file shipped here (`842fa2f6…`, 16,116 bytes). The difference is
 > comment text.
 
@@ -85,7 +89,7 @@ Python 3.11 with `numpy`, `pandas` and `matplotlib`. Nothing else. The results s
 produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; see
 `requirements.txt`.
 
-    shasum -a 256 -c DISTRIBUTION.sha256   # every file in this package, as shipped
+    shasum -a 256 -c DISTRIBUTION.sha256   # all but .gitignore, .zenodo.json and the list itself
     shasum -a 256 -c PROTOCOL.sha256       # the frozen record; one entry will not match, see below
 
     python compute_mdr_curve.py          # per-pair MDR and the four curves
@@ -121,7 +125,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 
     PROTOCOL.md  PROTOCOL.sha256     the analysis protocol, frozen 2026-12-24, and its hashes
     DEVIATIONS.md                    every change made after that freeze, with its justification
-    DISTRIBUTION.sha256              hashes of every file as shipped
+    DISTRIBUTION.sha256              hashes of the 39 files it lists (see Reproduce)
     kapp2017_IC50_matrix.csv         the transcribed source matrix (CC BY 4.0, see Data)
     si_assay_conditions.csv          per-subtype assay conditions, from the same paper
     compute_mdr_curve.py             frozen · per-pair MDR and the four curves
@@ -130,10 +134,11 @@ derived from it. That output is not shipped here because it is regenerated from 
     r_scan.py                        post-freeze · correlated-error scan (deviation 7)
     secondary_endpoint.py            post-freeze · scale-dependence of the ranking
     build_supplementary.py           regenerates the Supplementary tables from the result files
+    build_supplementary_en.py        renders the English Supplementary from that output
     make_fig1_overview.py  make_fig2_flow.py  make_figures.py      Figures 1-3
     mdr_*.csv  null_*.csv  sensitivity_*.csv  r_scan_*.csv  secondary_endpoint_summary.csv
                                      the result files every table and figure is read from
-    Figure[123]_*.pdf  *.svg         the figures as they appear in the paper
+    Figure[123]_*.pdf  *.svg         the figures, byte-identical to those in the submission
     requirements.txt                 the versions the shipped results were produced with
 
 ## What is not in this repo
@@ -154,7 +159,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 | §3.7, Tables S6 and S7 | `r_scan.py` | `r_scan_summary.csv`, `r_scan_extended.csv` |
 | §3.8, Tables S8 and S9 | `secondary_endpoint.py` | `secondary_endpoint_summary.csv` |
 | Figures 1, 2, 3 | `make_fig1_overview.py`, `make_fig2_flow.py`, `make_figures.py` | `Figure[123]_*.pdf` and `.svg` |
-| Supplementary S1–S10 | `build_supplementary.py` | all of the above, plus `PROTOCOL.sha256` for S10 |
+| Supplementary S1–S10 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S10 |
 
 ## Citation
 

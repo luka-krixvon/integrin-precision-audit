@@ -40,7 +40,7 @@ W("")
 W("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24")
 W("")
 W("> 本檔由 `build_supplementary.py` 從結果 CSV 自動產生，**無手打數字**。")
-W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊見 §S8）；標 **[凍結後新增]** 者為偏離紀錄第 6、7 筆，見 `DEVIATIONS.md`。")
+W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S8）；標 **[凍結後新增]** 者為偏離紀錄第 6、7 筆，見 `DEVIATIONS.md`。")
 W("")
 W("---")
 W("")
@@ -93,7 +93,7 @@ for r in R("null_summary.csv"):
       f"| {float(r['p_D']):.4f} | {float(r['p_M']):.4f} | {float(r['p_Z']):.4f} |")
 W("")
 ps = [float(r[k]) for r in R("null_summary.csv") for k in ("p_D", "p_M", "p_Z")]
-W(f"> 12 個事前 p 值中，未校正 **{sum(1 for p in ps if p < .05)} 個** < 0.05"
+W(f"> 3 個檢定量在 4 條曲線上共給出 12 個單尾 p 值，未校正 **{sum(1 for p in ps if p < .05)} 個** < 0.05"
   f"（最小 {min(ps):.4f}）；Bonferroni 門檻 0.05/12 = 0.0042，"
   f"**校正後 {sum(1 for p in ps if p < .05/12)} 個**顯著。")
 W("> 逐點虛無帶見 `null_band_*.csv`。")

@@ -122,13 +122,13 @@ seg((LX + .022, .892), (LX + LW - .022, .892), c=POST, lw=.6)
 ax.text(LX + .022, .874, "Frozen and hashed before execution", fontsize=6.9,
         weight="bold", color=INK, va="top")
 node(LX + .022, .850, LW - .044, ["MDR permuted across pairs", "20,000 draws × 4 curves",
-     "12 statistics · Bonferroni 0.0042"], "Permutation null", fs=7.1, sfs=6.2)
+     "3 statistics, 12 p-values · Bonferroni 0.0042"], "Permutation null", fs=7.1, sfs=6.2)
 node(LX + .022, .715, LW - .044, ["exact σ · n = 3 · bootstrap by ligand",
      "censored set · first-table subset", "tie conventions · SEM reading"],
-     "Sensitivity, 8 pre-specified", fs=7.1, sfs=6.2)
+     "Sensitivity, 7 pre-specified", fs=7.1, sfs=6.2)
 ax.text(LX + .022, .580, "Added after the freeze, logged", fontsize=6.9,
         weight="bold", color=POST, va="top")
-node(LX + .022, .556, LW - .044, ["r = 0 to 0.659", "reported rates become lower bounds"],
+node(LX + .022, .556, LW - .044, ["r = 0 to 0.659", "fixed-threshold rates do not fall"],
      "Correlated-error scan", ec=POST, fs=7.1, sfs=6.2)
 node(LX + .022, .440, LW - .044, ["three scales the source licenses",
      "how many directions flip between them", "all 720 subtype orderings enumerated"],
