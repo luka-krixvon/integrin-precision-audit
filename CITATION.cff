@@ -13,6 +13,14 @@ authors:
     orcid: "https://orcid.org/0000-0001-8995-334X"
     affiliation: "Krixvon, Taipei, Taiwan"
 license: MIT
+version: "1.0.0"
+date-released: "2026-12-26"
+doi: "10.5281/zenodo.25644152"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25644151"
+    description: "Concept DOI, resolving to the latest version."
+repository-code: "https://github.com/luka-krixvon/integrin-precision-audit"
 keywords:
   - integrins
   - selectivity
