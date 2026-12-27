@@ -275,7 +275,7 @@ for r in _rows("ext_direction_bound.csv"):
     W(f"| {r['crit']} | {r['frame']} | {float(r['T']):g}× | {r['over_strict_r0']} | {r['over_permissive_r0']} | {_pct(r['over_strict_share_r0'])} "
       f"| **{r['S_decreases_on_grid']}** | **{r['L_increases_on_grid']}** | **{r['random_per_pair_r_violations']}** | {r['total_at_r0659']} | {_fall_at(r['first_total_fall_at_T'])} | {_fall(r['first_total_fall'])} |")
 W("")
-W("> The **total** disagreement has no such guarantee: it falls between neighbouring values of r at some thresholds on every curve (last column), and at 3× it falls twice: under P-power, frame A at r = 0.409 and frame B at r = 0.005, each time because one over-permissive comparison becomes agreement (S and L give the over-strict and over-permissive counts either side of the step). "
+W("> The **total** disagreement has no such guarantee: it falls between neighbouring values of r at some thresholds on every curve (last column). At 3× it falls on both P-power curves; the first fall is at r = 0.409 in frame A and at r = 0.005 in frame B, and in each of these steps one over-permissive disagreement becomes agreement (S and L give the over-strict and over-permissive counts either side of the step). "
   "The over-strict counts in the main analysis are therefore lower bounds, and the over-permissive counts upper bounds, for any non-negative correlation; no corresponding bound holds in general for the total rate.")
 W("")
 W("## Table S13. Resolvable versus supported to exceed the threshold, criterion P-sig **[post-freeze]**")

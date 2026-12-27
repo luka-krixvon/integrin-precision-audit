@@ -133,7 +133,7 @@ node(LX + .022, .556, LW - .044, ["any r ≥ 0: over-strict counts", "cannot fal
 node(LX + .022, .440, LW - .044, ["defined in the protocol", "recomputed after the freeze",
      "720 subtype orderings enumerated"],
      "Secondary endpoint", ec=POST, fs=7.1, sfs=6.2)
-ax.text(LX + LW/2, .316, "marked as post-freeze wherever reported",
+ax.text(LX + LW/2, .316, "documented in the deviations log",
         ha="center", va="center", fontsize=6.4, color=POST, style="italic")
 seg((LX + .048, .292), (LX + LW - .048, .292), c="#ddd6fe", lw=.6)
 ax.text(LX + LW/2, .268, "protocol, scripts, result files, seeds\nand SHA-256 hashes are published",

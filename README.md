@@ -48,8 +48,9 @@ from 63 to 60 (Table S11).
 **The best threshold lands near the median MDR** (1.89 in frame A; 1.81 in frame B). Where it lands
 depends on the observed ratios, on the MDR paired with each of them and on the grid examined, so
 that proximity is not independent evidence for any cutoff. Under random pairing of ratios and MDRs
-the expected curve reaches its minimum on an interval containing the median MDR, so a minimum near
-it is what the two distributions produce on their own (Table S14, Figure S1).
+the expected curve reaches its minimum over continuous thresholds on an interval containing the
+median MDR, so proximity of the observed minimum to the median does not by itself point to structure
+in the pairing (Table S14, Figure S1).
 
 **Where the evidence is weak, it is weak.** Three statistics were computed on each of four curves, giving twelve reported one-sided
 permutation p-values.
@@ -60,13 +61,14 @@ is the only one of the four intervals that does. The paper's claim rests on the 
 and on the error running almost entirely in one direction, not on the depth or position of any
 minimum.
 
-**Correlated errors do not close the gap.** The MDR assumes the two measurement errors are
-independent. A non-negative correlation can only lower each pair's MDR, so at every threshold the
-over-strict count cannot fall and the over-permissive count cannot rise; a check on 701 values of r
-found no exception (Table S12). The total carries no such guarantee and can dip slightly before it
-rises. At the highest measured correlation between co-reported values, frame B under P-sig goes
-from 14.1% to 20.7% at 3×. Across sixteen combinations of criterion, frame and correlation, the
-minimum disagreement never falls below 2.48%.
+**Correlated errors do not reverse the direction.** The main analysis assumes independent
+measurement errors. A non-negative error correlation cannot increase any pair's MDR, so at every
+threshold the over-strict count cannot fall and the over-permissive count cannot rise; a check at
+701 values of r found no exception (Table S12). The total can nevertheless dip. The correlation
+cannot be estimated from this single-source matrix; at r = 0.659, a value borrowed from published
+GPCR binding data, the 3× disagreement in frame B under P-sig rises from 14.1% to 20.7%. Across the
+sixteen combinations of criterion, frame and correlation in Table S7, the smallest disagreement on
+the extended threshold grid is 2.48%.
 
 ## Data
 
