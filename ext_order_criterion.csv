@@ -1,0 +1,5 @@
+crit,frame,n,max_unresolvable_ratio,max_unres_pair,max_unres_mdr,min_resolvable_ratio,min_res_pair,min_res_mdr,perfect_threshold_possible,grid_min_disagreements,continuous_min_disagreements,continuous_min_intervals
+P-sig,A,161,2.634146,Cilengitide|aIIbb3 / Cilengitide|avb6,2.871314,1.677419,c(phgisoDGRk)-Peg-MPA|a5b1 / c(phgisoDGRk)-Peg-MPA|avb6,1.546732,False,7,5,"(2.090226, 2.099502]"
+P-sig,B,1267,3.243902,F-Galacto-c(RGDfK)|a5b1 / RGD10 (RGD-2C)|a5b1,3.349616,1.122951,GRGDSP|avb3 / GRGDSPK|avb3,1.073729,False,63,60,"(1.691542, 1.692000]; (1.698039, 1.705882]"
+P-power,A,161,3.043478,Echistatin|avb3 / Echistatin|avb5,3.834482,2.392265,RGDS|a5b1 / RGDS|avb5,1.816927,False,5,4,"(2.297872, 2.392265]"
+P-power,B,1267,4.734411,44b|avb6 / Cilengitide|avb6,4.748923,1.122951,GRGDSP|avb3 / GRGDSPK|avb3,1.097979,False,96,92,"(2.038462, 2.040000]"

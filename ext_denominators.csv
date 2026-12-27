@@ -1,0 +1,14 @@
+crit,frame,T,role,n,n_resolvable,below_T,below_T_resolvable,share_below_T_resolvable,at_or_above_T,at_or_above_T_unresolvable,share_above_T_unresolvable,over_strict,over_permissive,over_strict_share_of_disagreements
+P-sig,A,2.0,best,161,140,20,3,0.15,141,4,0.028369,3,4,0.428571
+P-sig,A,2.25,best,161,140,24,5,0.208333,137,2,0.014599,5,2,0.714286
+P-sig,A,3.0,convention,161,140,36,15,0.416667,125,0,0.0,15,0,1.0
+P-sig,A,10.0,convention,161,140,72,51,0.708333,89,0,0.0,51,0,1.0
+P-sig,B,1.75,best,1267,1002,254,26,0.102362,1013,37,0.036525,26,37,0.412698
+P-sig,B,3.0,convention,1267,1002,442,178,0.402715,825,1,0.001212,178,1,0.994413
+P-sig,B,10.0,convention,1267,1002,759,494,0.650856,508,0,0.0,494,0,1.0
+P-power,A,2.25,best,161,132,24,0,0.0,137,5,0.036496,0,5,0.0
+P-power,A,3.0,convention,161,132,36,8,0.222222,125,1,0.008,8,1,0.888889
+P-power,A,10.0,convention,161,132,72,43,0.597222,89,0,0.0,43,0,1.0
+P-power,B,2.0,best,1267,934,305,34,0.111475,962,62,0.064449,34,62,0.354167
+P-power,B,3.0,convention,1267,934,442,121,0.273756,825,12,0.014545,121,12,0.909774
+P-power,B,10.0,convention,1267,934,759,426,0.561265,508,0,0.0,426,0,1.0

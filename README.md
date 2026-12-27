@@ -31,20 +31,25 @@ check fixed fold-change thresholds against that verdict.
 
 What matters is which way those errors run. At both conventions almost every disagreement is a
 difference the reported precision can resolve, being called unselective: 15 of 15 and 51 of 51 in
-frame A, 178 of 179 and 494 of 494 in frame B. On this matrix these conventions discard
-selectivity far more often than they admit noise.
+frame A, 178 of 179 and 494 of 494 in frame B. Read from the side of the label, 15 of the 36
+frame-A comparisons a 3-fold rule calls unselective clear their own MDR, and 51 of the 72 at
+10-fold do.
 
 ## Results
 
 **No fold-change threshold reproduces the per-pair verdict.** Across the 35-point grid under
 P-sig, the best value still misclassifies several per cent: 4.35% in frame A, at 2× and 2.25×,
 which tie, and 4.97% at 1.75× in frame B. Off the grid a threshold can do slightly better — 2.095×
-gives 5 of 161 — but none reaches zero, because some resolvable ratios are smaller than some
-unresolvable ones.
+gives 5 of 161 — but none reaches zero. One threshold can reproduce every verdict only if the
+largest ratio below its own MDR is smaller than the smallest ratio at or above its own MDR; that
+fails on all four curves, and letting the threshold take any value lowers the frame B minimum only
+from 63 to 60 (Table S11).
 
 **The best threshold lands near the median MDR** (1.89 in frame A; 1.81 in frame B). Where it lands
 depends on the observed ratios, on the MDR paired with each of them and on the grid examined, so
-that proximity is not independent evidence for any cutoff.
+that proximity is not independent evidence for any cutoff. Under random pairing of ratios and MDRs
+the expected curve reaches its minimum on an interval containing the median MDR, so a minimum near
+it is what the two distributions produce on their own (Table S14, Figure S1).
 
 **Where the evidence is weak, it is weak.** Three statistics were computed on each of four curves, giving twelve reported one-sided
 permutation p-values.
@@ -56,10 +61,12 @@ and on the error running almost entirely in one direction, not on the depth or p
 minimum.
 
 **Correlated errors do not close the gap.** The MDR assumes the two measurement errors are
-independent. Recomputing at measured correlations between co-reported values raises the
-fixed-threshold disagreement rates: frame B under P-sig goes from 14.1% to 20.7% at 3×. Across
-sixteen combinations of criterion, frame and correlation, the minimum disagreement never falls
-below 2.48%.
+independent. A non-negative correlation can only lower each pair's MDR, so at every threshold the
+over-strict count cannot fall and the over-permissive count cannot rise; a check on 701 values of r
+found no exception (Table S12). The total carries no such guarantee and can dip slightly before it
+rises. At the highest measured correlation between co-reported values, frame B under P-sig goes
+from 14.1% to 20.7% at 3×. Across sixteen combinations of criterion, frame and correlation, the
+minimum disagreement never falls below 2.48%.
 
 ## Data
 
@@ -101,10 +108,12 @@ produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; s
     python r_scan.py                     # Tables S6 and S7 (post-freeze, deviation 7)
     python secondary_endpoint.py         # Tables S8 and S9
     python overlap_sets.py               # the set overlaps quoted in Table S8
+    python post_freeze_extensions.py     # Tables S10-S14 (post-freeze, deviations 30-34)
 
     python make_fig1_overview.py         # Figure 1
     python make_fig2_flow.py             # Figure 2
     python make_figures.py               # Figure 3
+    python make_figS1.py                 # Figure S1 (needs post_freeze_extensions.py first)
 
     python build_supplementary.py        # writes SUPPLEMENTARY.md from the result files
     python build_supplementary_en.py     # writes the English Supplementary from that file
@@ -143,7 +152,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 
     PROTOCOL.md  PROTOCOL.sha256     the analysis protocol, frozen 2026-12-24, and its hashes
     DEVIATIONS.md                    every change made after that freeze, with its justification
-    DISTRIBUTION.sha256              hashes of the 44 files it lists (see Reproduce)
+    DISTRIBUTION.sha256              hashes of the 54 files it lists (see Reproduce)
     kapp2017_IC50_matrix.csv         the transcribed source matrix (CC BY 4.0, see Data)
     si_assay_conditions.csv          per-subtype assay conditions, from the same paper
     compute_mdr_curve.py             frozen · per-pair MDR and the four curves
@@ -151,13 +160,16 @@ derived from it. That output is not shipped here because it is regenerated from 
     sensitivity.py                   post-freeze · pre-specified sensitivity analyses and bootstrap
     r_scan.py                        post-freeze · correlated-error scan (deviation 7)
     overlap_sets.py                  post-freeze · set overlaps for Table S8 (deviation 28)
+    post_freeze_extensions.py        post-freeze · Tables S10-S14 (deviations 30-34)
     secondary_endpoint.py            post-freeze · scale-dependence of the ranking
     build_supplementary.py           regenerates the Supplementary tables from the result files
     build_supplementary_en.py        renders the English Supplementary from that output
     make_fig1_overview.py  make_fig2_flow.py  make_figures.py      Figures 1-3
-    mdr_*.csv  null_*.csv  sensitivity_*.csv  r_scan_*.csv  secondary_endpoint_summary.csv
+    make_figS1.py                    Figure S1
+    mdr_*.csv  null_*.csv  sensitivity_*.csv  r_scan_*.csv  secondary_endpoint_summary.csv  ext_*.csv
                                      the result files every table and figure is read from
-    Figure[123]_*.pdf  *.svg         the figures as submitted; redrawing them changes only embedded
+    Figure[123]_*.pdf  FigureS1_*.pdf  *.svg
+                                     the figures as submitted; redrawing them changes only embedded
                                      timestamps and matplotlib's random element ids
     requirements.txt                 the versions the shipped results were produced with
 
@@ -178,8 +190,10 @@ derived from it. That output is not shipped here because it is regenerated from 
 | §3.6, Tables S5 and S5b | `sensitivity.py` | `sensitivity_summary.csv`, `sensitivity_bootstrap.csv` |
 | §3.7, Tables S6 and S7 | `r_scan.py` | `r_scan_summary.csv`, `r_scan_extended.csv` |
 | §3.8, Tables S8 and S9 | `secondary_endpoint.py`, `overlap_sets.py` | `secondary_endpoint_summary.csv`, `overlap_sets.csv` |
+| §3.3–3.5, §3.7, Tables S10–S14 | `post_freeze_extensions.py` | `ext_*.csv` |
 | Figures 1, 2, 3 | `make_fig1_overview.py`, `make_fig2_flow.py`, `make_figures.py` | `Figure[123]_*.pdf` and `.svg` |
-| Supplementary S1–S10 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S10 |
+| Figure S1 | `make_figS1.py` | `FigureS1_null_bands.pdf` and `.svg` |
+| Supplementary S1–S15 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S15 |
 
 ## Citation
 

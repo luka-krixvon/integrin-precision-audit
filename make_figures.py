@@ -87,7 +87,7 @@ ax.text(ex_r, .30, f"observed\n{ex_r:.2f}×", fontsize=6.6, ha="center", va="top
         bbox=dict(facecolor="white", edgecolor="none", alpha=.82, pad=1.2))
 ax.text((1 * ex_m) ** .5, .80, "not resolvable\nby these two cells", fontsize=6.2,
         ha="center", va="center", color="#6b7280")
-ax.text((ex_m * 3) ** .5, .80, "resolvable,\nbut discarded", fontsize=6.2,
+ax.text((ex_m * 3) ** .5, .80, "resolvable,\nbut below 3×", fontsize=6.2,
         ha="center", va="center", color=DISCARD, weight="bold")
 ax.set_yticks([]); ax.set_xticks([1, 2, 3, 4, 6])
 ax.set_xticklabels(["1×", "2×", "3×", "4×", "6×"]); ax.minorticks_off()
@@ -115,7 +115,7 @@ ax.set_yticks([1, 10, 100, 1000]); ax.set_yticklabels(["1×", "10×", "100×", "
 ax.minorticks_off()
 ax.text(1.12, 3.9, "3-fold", fontsize=6.3, color=DISCARD)
 ax.text(1.12, 13, "10-fold", fontsize=6.3, color=DISCARD)
-ax.text(2.45, 1.32, "resolvable,\ndiscarded at 3×", fontsize=6.3, color=DISCARD,
+ax.text(2.45, 1.32, "resolvable,\nbelow 3×", fontsize=6.3, color=DISCARD,
         bbox=dict(facecolor="white", edgecolor="none", alpha=.82, pad=1.2),
         ha="center", va="center", weight="bold")
 ax.text(5.0, 1.03, "below the\ndiagonal:\nnot resolvable", fontsize=6.0, color="#6b7280",
@@ -150,8 +150,8 @@ ax.set_xlabel("fixed fold-change threshold"); ax.set_ylabel("disagreement  (%)")
 ax.set_xticks([2, 4, 6, 8, 10]); ax.set_xticklabels(["2×", "4×", "6×", "8×", "10×"])
 ax.legend(handles=[Line2D([], [], color=FA, lw=1.4, label="frame A"),
                    Line2D([], [], color=FB, lw=1.4, label="frame B"),
-                   Rectangle((0, 0), 1, 1, fc=DISCARD, alpha=.20, lw=0, label="discarded signal"),
-                   Rectangle((0, 0), 1, 1, fc=ADMIT, alpha=.25, lw=0, label="admitted noise")],
+                   Rectangle((0, 0), 1, 1, fc=DISCARD, alpha=.20, lw=0, label="over-strict"),
+                   Rectangle((0, 0), 1, 1, fc=ADMIT, alpha=.25, lw=0, label="over-permissive")],
           frameon=False, fontsize=6.3, loc="lower right", borderpad=.1)
 tidy(ax)
 

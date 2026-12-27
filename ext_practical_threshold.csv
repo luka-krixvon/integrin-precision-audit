@@ -1,0 +1,5 @@
+crit,frame,T,n,R_ge_T,R_ge_T_lower_ge_T,R_ge_T_interval_spans_T,R_lt_T,R_lt_T_upper_lt_T,R_lt_T_interval_spans_T,R_lt_T_resolvable,R_lt_T_resolvable_and_upper_lt_T
+P-sig,A,3.0,161,125,105,20,36,8,28,15,1
+P-sig,A,10.0,161,89,63,26,72,58,14,51,37
+P-sig,B,3.0,1267,825,637,188,442,216,226,178,52
+P-sig,B,10.0,1267,508,382,126,759,599,160,494,335

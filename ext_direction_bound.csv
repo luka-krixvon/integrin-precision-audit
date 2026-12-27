@@ -1,0 +1,9 @@
+crit,frame,T,over_strict_r0,over_permissive_r0,over_strict_share_r0,grid_points,S_decreases_on_grid,L_increases_on_grid,random_per_pair_r_violations,total_falls_on_grid_any_T,first_total_fall,first_total_fall_at_T,total_at_r0659
+P-sig,A,3.0,15,0,1.0,701,0,0,0,17,T=1.5 r=0.201 11->10,none,19
+P-sig,A,10.0,51,0,1.0,701,0,0,0,17,T=1.5 r=0.201 11->10,none,55
+P-sig,B,3.0,178,1,0.994413,701,0,0,0,117,T=1.5 r=0.006 102->101,none,262
+P-sig,B,10.0,494,0,1.0,701,0,0,0,117,T=1.5 r=0.006 102->101,none,579
+P-power,A,3.0,8,1,0.888889,701,0,0,0,33,T=1.5 r=0.008 19->18,"r=0.409 16->15 (S 15->15, L 1->0)",16
+P-power,A,10.0,43,0,1.0,701,0,0,0,33,T=1.5 r=0.008 19->18,none,52
+P-power,B,3.0,121,12,0.909774,701,0,0,0,296,T=1.5 r=0.005 166->165,"r=0.005 133->132 (S 121->121, L 12->11)",214
+P-power,B,10.0,426,0,1.0,701,0,0,0,296,T=1.5 r=0.005 166->165,none,529

@@ -105,7 +105,7 @@ b = node(X, .322, W, ["35 thresholds, 1.5× to 10×", "the two verdicts agree, o
 xl, xr = X + .072, X + .233
 seg((CX, b), (CX, b - .030)); seg((xl, b - .030), (xr, b - .030))
 arr((xl, b - .030), (xl, b - .058)); arr((xr, b - .030), (xr, b - .058))
-yb = node(X + .004, b - .058, .132, ["resolvable,", "discarded"], "Over-strict",
+yb = node(X + .004, b - .058, .132, ["resolvable,", "below T"], "Over-strict",
           ec=STRICT, fc="#fff7ed", fs=7.1, sfs=6.2)
 node(X + .169, b - .058, .132, ["unresolvable,", "admitted"], "Over-permissive",
      ec=KEEP, fc="#ecfeff", fs=7.1, sfs=6.2)
@@ -128,7 +128,7 @@ node(LX + .022, .715, LW - .044, ["exact σ · n = 3 · bootstrap by ligand",
      "Sensitivity, 7 pre-specified", fs=7.1, sfs=6.2)
 ax.text(LX + .022, .580, "Added after the freeze, all logged", fontsize=6.9,
         weight="bold", color=POST, va="top")
-node(LX + .022, .556, LW - .044, ["r = 0, 0.3, 0.633, 0.659", "no 3× or 10× rate falls across these"],
+node(LX + .022, .556, LW - .044, ["any r ≥ 0: over-strict counts", "cannot fall (proved; 701 r checked)"],
      "Correlated-error scan", ec=POST, fs=7.1, sfs=6.2)
 node(LX + .022, .440, LW - .044, ["defined in the protocol", "recomputed after the freeze",
      "720 subtype orderings enumerated"],

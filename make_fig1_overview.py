@@ -91,7 +91,7 @@ ax.set_yticks([]); ax.set_xticks([1, 2, 3, 5])
 ax.set_xticklabels(["1×", "2×", "3×", "5×"], fontsize=6.2); ax.minorticks_off()
 for sp in ("top", "right", "left"): ax.spines[sp].set_visible(False)
 ax.tick_params(length=2, width=.6)
-cap(XS[2], TITLES[2], f"yes — these two cells resolve\n{ex_m:.2f}×. So it is resolvable,\nand it is discarded.", DISCARD)
+cap(XS[2], TITLES[2], f"yes — these two cells resolve\n{ex_m:.2f}×. So it is resolvable,\nyet labelled not selective.", DISCARD)
 
 # ---- 4. 全矩陣散佈 ----
 spine(XS[2] + W + .012, XS[3] - .012)
@@ -109,7 +109,7 @@ ax.set_yticks([1, 10, 100]); ax.set_yticklabels(["1×", "10×", "100×"], fontsi
 ax.minorticks_off(); ax.tick_params(length=2, width=.6)
 ax.set_xlabel("MDR of that pair", fontsize=6.2, labelpad=1.5)
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
-cap(XS[3], TITLES[3], f"outlined wedge: above the\ndiagonal, below 3× —\nresolvable, discarded ({n_os3}/161)", DISCARD)
+cap(XS[3], TITLES[3], f"outlined wedge: above the\ndiagonal, below 3× —\nresolvable, labelled\nnot selective ({n_os3}/161)", DISCARD)
 
 # ---- 5. 曲線 ----
 spine(XS[3] + W + .012, XS[4] - .012)
@@ -124,10 +124,10 @@ ax.set_yticks([0, 20, 40]); ax.set_yticklabels(["0", "20", "40%"], fontsize=6.2)
 ax.tick_params(length=2, width=.6)
 ax.set_xlabel("threshold", fontsize=6.2, labelpad=1.5)
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
-cap(XS[4], TITLES[4], f"best of 35 still {rA[int(np.argmin(rA))]:.2f}% off;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are discarded signal", DISCARD)
+cap(XS[4], TITLES[4], f"best of 35 still {rA[int(np.argmin(rA))]:.2f}% off;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are over-strict", DISCARD)
 
 fig.add_artist(Rectangle((.045, .035), .907, .001, color="#d1d5db", lw=0))
-fig.text(.5, -.035, "A fixed fold-change rule does not filter out noise here. It filters out signal.",
+fig.text(.5, -.035, "At the 3× and 10× conventions, nearly every disagreement is a resolvable difference called not selective.",
          ha="center", fontsize=8.2, color=INK, weight="bold")
 for e in ("svg", "pdf", "png"):
     fig.savefig(os.path.join(HERE, f"Figure1_overview.{e}"), bbox_inches="tight", dpi=600,

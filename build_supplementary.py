@@ -4,7 +4,7 @@
 =================================
 **本程式不手打任何數字**：每一格都從結果 CSV 讀出，重跑即重現。
 """
-import csv, os, statistics as st
+import csv, os, re, statistics as st
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 R = lambda f: list(csv.DictReader(open(os.path.join(HERE, f), encoding="utf-8")))
@@ -42,7 +42,7 @@ W("")
 W("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
   "翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，"
   "輸出為 `overlap_sets.csv`。")
-W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S10）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9 筆，見 `DEVIATIONS.md`。")
+W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S15）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9、30–34 筆，見 `DEVIATIONS.md`。")
 W("")
 W("---")
 W("")
@@ -140,7 +140,7 @@ for r in R("r_scan_summary.csv"):
       f"| {r['strict_3x']}/{r['loose_3x']} | **{f2(r['rate_10x'])}** |")
 W("")
 W("> **r = 0 完全重現 Table S2／S3 的現行主線**（四條曲線五個統計量全中），確認推廣式正確。")
-W("> 3× 與 10× 的誤判率在四條曲線上、於所檢視的四個 r 值**皆不下降**，故主分析所報數值為**下界**。")
+W("> 3× 與 10× 的誤判率在四條曲線上、於所檢視的四個 r 值皆不下降。任何非負相關下過嚴數都不會下降、過鬆數都不會上升（Table S12），故主分析所報的**過嚴數為下界**；總誤判率沒有這個保證。")
 W("")
 W("---")
 W("")
@@ -213,7 +213,113 @@ W("> **`PROTOCOL §6` 的排除規則只適用於 S-meas**：內標化合物在�
 W("")
 W("---")
 W("")
-W("## §S10　資料與程式清單")
+# ---- 凍結後延伸（偏離第 30–34 筆，2026-12-27）：英文直寫，數值全由 ext_*.csv 讀出 ----
+def _rows(f):
+    return list(csv.DictReader(open(os.path.join(HERE, f), encoding="utf-8")))
+_SUB = {"avb3": "αvβ3", "avb5": "αvβ5", "avb6": "αvβ6", "avb8": "αvβ8", "a5b1": "α5β1", "aIIbb3": "αIIbβ3"}
+def _pair(s, frame):
+    (l1, i1), (l2, i2) = [x.split("|") for x in s.split(" / ")]
+    return (f"{l1}: {_SUB[i1]} vs {_SUB[i2]}" if frame == "A" else f"{_SUB[i1]}: {l1} vs {l2}")
+def _fall(s):
+    t, r, n = re.match(r"T=(\S+) r=(\S+) (\S+)", s).groups()
+    a, b = n.split("->")
+    return f"at {float(t):g}×, r = {r}: {a} to {b}"
+def _fall_at(s):
+    if s == "none":
+        return "none"
+    r, rest = re.match(r"r=(\S+) (.*)", s).groups()
+    return f"r = {r}: " + rest.replace("->", " to ")
+def _pct(x):
+    return "" if x == "" else f"{100 * float(x):.1f}%"
+
+W("## Table S10. Conditional denominators and pair-level coverage **[post-freeze]**")
+W("")
+W("Re-expression of the frozen per-pair verdicts (deviation 30). Rows marked *best* are every grid threshold attaining the minimum of that curve. "
+  "The shares are conditional rule-level proportions, not false-negative rates: no true selectivity is known, and the sets for different thresholds overlap.")
+W("")
+W("| Criterion | Frame | Threshold | Role | Below T | of which ≥ MDR | Share | At or above T | of which < MDR | Share | Over-strict share of disagreements |")
+W("|---|---|---|---|---|---|---|---|---|---|---|")
+for r in _rows("ext_denominators.csv"):
+    role = {"best": "best", "convention": "convention", "bestconvention": "best, convention"}[r["role"]]
+    W(f"| {r['crit']} | {r['frame']} | {float(r['T']):g}× | {role} | {int(r['below_T']):,} | **{int(r['below_T_resolvable']):,}** | {_pct(r['share_below_T_resolvable'])} "
+      f"| {int(r['at_or_above_T']):,} | {int(r['at_or_above_T_unresolvable']):,} | {_pct(r['share_above_T_unresolvable'])} | {_pct(r['over_strict_share_of_disagreements'])} |")
+W("")
+W("| Frame | Candidate comparisons | Both cells finite | One cell censored | Both censored | Share auditable |")
+W("|---|---|---|---|---|---|")
+for r in _rows("ext_coverage.csv"):
+    W(f"| {r['frame']} | {int(r['candidate_comparisons']):,} | **{int(r['both_finite']):,}** | {int(r['one_censored']):,} | {int(r['both_censored']):,} | {_pct(r['share_both_finite'])} |")
+W("")
+W("> Of the 204 cells, 115 (56.4%) carry a dispersion term; a comparison can be audited only when both of its cells do. Censored cells carry no dispersion because they are censored.")
+W("")
+W("## Table S11. Why no single threshold reproduces the per-pair verdict **[post-freeze]**")
+W("")
+W("A threshold T reproduces every verdict if and only if max{R : R < MDR} < T ≤ min{R : R ≥ MDR} (deviation 31). "
+  "The continuous minimum lets T take any value; each interval is open on the left and closed on the right, because a ratio equal to the threshold counts as reaching it.")
+W("")
+W("| Criterion | Frame | Largest ratio below its MDR (MDR) | Smallest ratio at or above its MDR (MDR) | Single threshold possible | Minimum on the 35-point grid | Continuous minimum | Threshold interval attaining it |")
+W("|---|---|---|---|---|---|---|---|")
+for r in _rows("ext_order_criterion.csv"):
+    W(f"| {r['crit']} | {r['frame']} | {float(r['max_unresolvable_ratio']):.4f} ({float(r['max_unres_mdr']):.4f}); {_pair(r['max_unres_pair'], r['frame'])} "
+      f"| {float(r['min_resolvable_ratio']):.4f} ({float(r['min_res_mdr']):.4f}); {_pair(r['min_res_pair'], r['frame'])} "
+      f"| {'yes' if r['perfect_threshold_possible'] == 'True' else 'no'} | {r['grid_min_disagreements']} | **{r['continuous_min_disagreements']}** "
+      f"| {r['continuous_min_intervals'].replace('; ', ' and ')} |")
+W("")
+W("## Table S12. Direction of the disagreement under non-negative correlated error **[post-freeze]**")
+W("")
+W("With σ~1~^2^ + σ~2~^2^ replaced by σ~1~^2^ + σ~2~^2^ − 2rσ~1~σ~2~, any r ≥ 0 cannot increase any pair's MDR, so at any threshold the over-strict count cannot fall and the over-permissive count cannot rise (deviation 32). "
+  "The check below covers 701 values of r from 0 to 0.7 at all 35 thresholds, and 1,000 draws in which each pair receives its own r, uniform on [0, 0.659].")
+W("")
+W("| Criterion | Frame | Threshold | Over-strict at r = 0 | Over-permissive at r = 0 | Over-strict share at r = 0 | Over-strict decreases (701-point grid) | Over-permissive increases (701-point grid) | Violations, pair-specific r | Total at r = 0.659 | First fall of the total at this threshold | First fall of the total anywhere on this curve |")
+W("|---|---|---|---|---|---|---|---|---|---|---|---|")
+for r in _rows("ext_direction_bound.csv"):
+    W(f"| {r['crit']} | {r['frame']} | {float(r['T']):g}× | {r['over_strict_r0']} | {r['over_permissive_r0']} | {_pct(r['over_strict_share_r0'])} "
+      f"| **{r['S_decreases_on_grid']}** | **{r['L_increases_on_grid']}** | **{r['random_per_pair_r_violations']}** | {r['total_at_r0659']} | {_fall_at(r['first_total_fall_at_T'])} | {_fall(r['first_total_fall'])} |")
+W("")
+W("> The **total** disagreement has no such guarantee: it falls between neighbouring values of r at some thresholds on every curve (last column), and at 3× it falls twice: under P-power, frame A at r = 0.409 and frame B at r = 0.005, each time because one over-permissive comparison becomes agreement (S and L give the over-strict and over-permissive counts either side of the step). "
+  "The over-strict counts in the main analysis are therefore lower bounds, and the over-permissive counts upper bounds, for any non-negative correlation; no corresponding bound holds in general for the total rate.")
+W("")
+W("## Table S13. Resolvable versus supported to exceed the threshold, criterion P-sig **[post-freeze]**")
+W("")
+W("Under P-sig, MDR = exp(t~0.975,2~ · SE) for the log ratio, so [R/MDR, R·MDR] is an approximate per-pair 95% interval for the ratio under the same model, with no simultaneous coverage (deviation 33). "
+  "No interval endpoint equals 3 or 10 exactly.")
+W("")
+W("| Frame | Threshold | R ≥ T | of which interval wholly ≥ T | of which interval reaches below T | R < T | of which interval wholly < T | of which interval reaches T | R < T and ≥ MDR (over-strict) | of which interval wholly < T |")
+W("|---|---|---|---|---|---|---|---|---|---|")
+for r in _rows("ext_practical_threshold.csv"):
+    W(f"| {r['frame']} | {float(r['T']):g}× | {r['R_ge_T']} | {r['R_ge_T_lower_ge_T']} | **{r['R_ge_T_interval_spans_T']}** | {r['R_lt_T']} | {r['R_lt_T_upper_lt_T']} "
+      f"| {r['R_lt_T_interval_spans_T']} | {r['R_lt_T_resolvable']} | **{r['R_lt_T_resolvable_and_upper_lt_T']}** |")
+W("")
+W("## Table S14. Analytic expectation of the permutation null **[post-freeze]**")
+W("")
+W("With q~i~ the share of MDRs at or below R~i~, a uniformly random reassignment gives E[over-strict] = the sum of q~i~ over the comparisons with R~i~ < T, and E[over-permissive] = the sum of 1 − q~i~ over those with R~i~ ≥ T (deviation 34). "
+  "The last column compares the analytic rate with the 20,000-draw mean stored in `null_band_*.csv` (five decimals) over all 35 thresholds.")
+W("")
+W("| Criterion | Frame | n | Median MDR | Grid minimum of the expected curve | Expected rate there | E[over-strict] at 3× | E[over-permissive] at 3× | MDR > 3 | E[over-strict] at 10× | Largest difference from the simulated mean |")
+W("|---|---|---|---|---|---|---|---|---|---|---|")
+_an = _rows("ext_analytic_null.csv")
+for crit in ("P-sig", "P-power"):
+    for fr in ("A", "B"):
+        v = [r for r in _an if r["crit"] == crit and r["frame"] == fr]
+        best = min(v, key=lambda r: float(r["E_rate"]))
+        at = {float(r["T"]): r for r in v}
+        W(f"| {crit} | {fr} | {int(v[0]['n']):,} | {float(v[0]['median_MDR']):.2f} | {float(best['T']):g}× | {100 * float(best['E_rate']):.2f}% "
+          f"| {float(at[3.0]['E_over_strict']):.2f} | {float(at[3.0]['E_over_permissive']):.2f} | {at[3.0]['pairs_with_MDR_above_T']} "
+          f"| {float(at[10.0]['E_over_strict']):.2f} | {max(abs(float(r['diff'])) for r in v):.6f} |")
+W("")
+W("> As the threshold passes a ratio R~i~ the expected disagreement changes by 2q~i~ − 1, which is negative exactly when R~i~ is below the median MDR (both frames have an odd number of comparisons), "
+  "so the expected curve over a continuous threshold is minimised on the interval between the two observed ratios that bracket the median MDR. "
+  "**The minimum of this expected curve is not the null mean of the depth statistic in Table S4**, which averages each permutation's own minimum and can only be smaller.")
+W("")
+W("## Figure S1. Observed curves against the permutation null **[post-freeze]**")
+W("")
+W("![](FigS1.png){width=6.3in}")
+W("")
+W("Each panel shows the observed disagreement curve, the mean and pointwise 2.5–97.5% band of the 20,000-draw permutation null (Table S4; the band carries no simultaneous guarantee, "
+  "and neighbouring thresholds are strongly dependent), and the analytic expectation of Table S14, which cannot be told apart from the simulated mean at the scale shown. The dotted line marks the median MDR.")
+W("")
+W("---")
+W("")
+W("## §S15　資料與程式清單")
 W("")
 W("> 本節共三套雜湊清單，用途不同：**`PROTOCOL.sha256`** 是 2026-12-24 的凍結紀錄，"
   "保留原樣作為證據，其中 `PROTOCOL.md` 本體至今仍相符，五個結果檔因偏離第 11、27 筆而不符；"
@@ -236,6 +342,9 @@ for s, d in [("`permutation_null.py`", "Table S4、`null_band_*.csv`"),
              ("`sensitivity.py`", "Table S5、S5b"),
              ("`r_scan.py`", "**Table S6、S7**（偏離第 7 筆）"),
              ("`secondary_endpoint.py`", "**Table S8、S9**、`secondary_endpoint_summary.csv`"),
+             ("`overlap_sets.py`", "Table S8 的交集與兩個差集、`overlap_sets.csv`（輸入 `mdr_per_pair_P-sig.csv`、`kapp2017_IC50_matrix.csv`、`si_assay_conditions.csv`；偏離第 28 筆）"),
+             ("`post_freeze_extensions.py`", "**Tables S10 to S14** and `ext_*.csv` (deviations 30 to 34)"),
+             ("`make_figS1.py`", "**Figure S1**"),
              ("`build_supplementary.py`", "本檔的中文母版"),
              ("`build_supplementary_en.py`", "本檔（由中文母版譯出）")]:
     W(f"| {s} | {d} |")
