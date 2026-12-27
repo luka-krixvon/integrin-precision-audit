@@ -40,9 +40,8 @@ W("")
 W("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24")
 W("")
 W("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
-  "正文中三個說明性數字為人工填入，不在任何結果檔內：翻轉集與 10× 過嚴集的**交集 21 對**、"
-  "以及**各有 31 對**不在對方集合。這三個數字出自一次性的集合比對，該比對不在已存放的腳本內；"
-  "兩個集合本身可由 `secondary_endpoint.py` 與 `mdr_per_pair_P-sig.csv` 重建。")
+  "翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，"
+  "輸出為 `overlap_sets.csv`。")
 W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S10）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9 筆，見 `DEVIATIONS.md`。")
 W("")
 W("---")
@@ -179,8 +178,10 @@ W(f"| 標籤置換虛無，平均 | {float(SE['reversal_null_mean']['value'])*10
   f"| {SE['reversal_null_mean']['n']} 次 | 配體標籤在亞型內洗牌，保留邊際分布與量綱向量 |")
 W(f"| 單尾 p | **{float(SE['reversal_null_p']['value']):.4f}** | 同上 | — |")
 W("")
-W("> 翻轉的 52 對與 10× 門檻下的 52 對過嚴誤判（Table S2）**不是同一批配對**："
-  "交集 21 對，各有 31 對不在對方集合。兩個統計量在同一個 161 對母體上各自得到 52，是巧合。")
+_OV = {r["quantity"]: int(r["value"]) for r in csv.DictReader(open(os.path.join(HERE, "overlap_sets.csv"), encoding="utf-8"))}
+W(f"> 翻轉的 {_OV['reversal_raw_to_decl']} 對與 10× 門檻下的 {_OV['over_strict_at_10x_P-sig']} 對過嚴誤判（Table S2）"
+  f"**不是同一批配對**：交集 {_OV['intersection']} 對，翻轉但未過嚴 {_OV['reversal_only']} 對，"
+  f"過嚴但未翻轉 {_OV['over_strict_only']} 對。兩個集合落在同一個 161 對母體上，彼此沒有包含關係。")
 W("")
 W("---")
 W("")
@@ -204,8 +205,8 @@ W(f"| 平均（**機會地板**） | **{float(SE['ceiling_null_mean']['value']):
 W(f"| 95th 百分位 | {float(SE['ceiling_null_mean']['detail'].split('=')[1]):.4f} |")
 W(f"| S-decl 天花板的單尾 p | **{float(SE['ceiling_null_p_Sdecl']['value']):.4f}** |")
 W("")
-W("> 🔴 **這個統計量的機會地板不是 0.500 而是 0.589**，因為「720 個排序取最大值」本身就是極值統計量。"
-  "不同時報它，0.7888 → 0.6584 的掉幅會被高估約一倍。")
+W("> 🔴 **這個統計量在獨立隨機方向下的平均值是 0.589 而不是 0.500**，因為「720 個排序取最大值」本身就是極值統計量；"
+  "這是模擬平均，不是數學下界（2,000 次模擬的最低值為 0.5280）。該參照分布未保留同配體之間的相依性。")
 W("> **`PROTOCOL §6` 的排除規則只適用於 S-meas**：內標化合物在自己所屬亞型的 S-meas 量綱上恆為 1.0，"
   "那是建構產物不是量測，故排除 Cilengitide 的 αvβ3/αvβ5、αvβ3/α5β1、αvβ5/α5β1 與 RTDLDSLRT 的 αvβ6/αvβ8 共 4 對，"
   "全矩陣 n 由 161 降為 **157**、子集由 23 降為 **22**。S-raw 與 S-decl 不適用。正文採 §6 排除後的值。")

@@ -90,13 +90,15 @@ produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; s
 `requirements.txt`.
 
     shasum -a 256 -c DISTRIBUTION.sha256   # every deposited file except the list itself
-    shasum -a 256 -c PROTOCOL.sha256       # the frozen record; one entry will not match, see below
+    shasum -a 256 -c PROTOCOL_ERRATUM_20261227.sha256   # the current files, after the erratum below
+    shasum -a 256 -c PROTOCOL.sha256       # the frozen record; five entries will not match, see below
 
     python compute_mdr_curve.py          # per-pair MDR and the four curves
     python permutation_null.py           # Table S4 and null_band_*.csv (20,000 draws, seed 20261224)
     python sensitivity.py                # Tables S5 and S5b (bootstrap seed 20261224)
     python r_scan.py                     # Tables S6 and S7 (post-freeze, deviation 7)
     python secondary_endpoint.py         # Tables S8 and S9
+    python overlap_sets.py               # the set overlaps quoted in Table S8
 
     python make_fig1_overview.py         # Figure 1
     python make_fig2_flow.py             # Figure 2
@@ -108,18 +110,29 @@ Every script finds its inputs beside itself, so nothing needs editing first. `bu
 writes a Chinese-language `SUPPLEMENTARY.md`; the English Supplementary submitted with the paper is
 derived from it. That output is not shipped here because it is regenerated from the result files.
 
-> **One entry in `PROTOCOL.sha256` will not match, and that is deliberate.** The scripts originally
-> located the matrix by an absolute path on the machine the analysis ran on. For distribution that
-> path was replaced by one relative to each script's own directory, so the package carries no local
-> paths. Six of the seven scripts changed are outside the freeze. The seventh,
-> `compute_mdr_curve.py`, is inside it, so its hash moved from `b69c368817834141…` to
-> `29f669f5f3412928…`.
+> **Five entries in `PROTOCOL.sha256` will not match, and that is deliberate.** Two separate changes
+> account for them, and both are recorded.
+>
+> The first is distribution-only. The scripts originally located the matrix by an absolute path on
+> the machine the analysis ran on; for distribution that path was replaced by one relative to each
+> script's own directory, so the package carries no local paths. That is deviation 11 in
+> `DEVIATIONS.md`, and it changes no number.
+>
+> The second is an erratum, dated 2026-12-27 and recorded as deviation 27. The protocol specifies
+> that an observed ratio **at or above** the threshold counts as resolvable. The scripts computed
+> that ratio in binary floating point, so two comparisons whose exact ratio equals a threshold —
+> 13.2 / 1.32 = 10 and 2.3 / 0.46 = 5 — came out a fraction below it and were classified the wrong
+> way. The ratio is now formed from the source's decimal strings as an exact rational number. Four
+> counts change, all at thresholds no conclusion rests on: at 10-fold in the same-ligand frame,
+> 52 to 51 under P-sig and 44 to 43 under P-power; at 5-fold in the same-subtype frame, 328 to 327
+> and 260 to 259. Nothing else moves — not the per-pair MDRs, not the minimum of any curve, not any
+> 3-fold count, not the permutation nulls, not the bootstrap intervals.
 >
 > `PROTOCOL.sha256` is left exactly as frozen, because a frozen record is evidence and is not edited
-> afterwards. Use `DISTRIBUTION.sha256` to check what you received. The change is recorded as
-> deviation 11 in `DEVIATIONS.md`. It is inert: delete all fourteen result files, run the shipped
-> scripts, and every one of them comes back byte for byte, including the four still covered by
-> `PROTOCOL.sha256` and the 20,000-draw permutation null.
+> afterwards; `PROTOCOL.md` itself still matches it. `PROTOCOL_ERRATUM_20261227.sha256` covers the
+> files as they now stand, and `DISTRIBUTION.sha256` covers everything you received. The erratum is
+> inert in the same sense as before: delete the result files, run the shipped scripts, and every one
+> comes back byte for byte, including the 20,000-draw permutation null.
 
 ## Repository layout
 
@@ -132,6 +145,7 @@ derived from it. That output is not shipped here because it is regenerated from 
     permutation_null.py              post-freeze · permutation null
     sensitivity.py                   post-freeze · pre-specified sensitivity analyses and bootstrap
     r_scan.py                        post-freeze · correlated-error scan (deviation 7)
+    overlap_sets.py                  post-freeze · set overlaps for Table S8 (deviation 28)
     secondary_endpoint.py            post-freeze · scale-dependence of the ranking
     build_supplementary.py           regenerates the Supplementary tables from the result files
     build_supplementary_en.py        renders the English Supplementary from that output
@@ -157,7 +171,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 | §3.5, Table S4 | `permutation_null.py` | `null_summary.csv`, `null_band_*.csv` |
 | §3.6, Tables S5 and S5b | `sensitivity.py` | `sensitivity_summary.csv`, `sensitivity_bootstrap.csv` |
 | §3.7, Tables S6 and S7 | `r_scan.py` | `r_scan_summary.csv`, `r_scan_extended.csv` |
-| §3.8, Tables S8 and S9 | `secondary_endpoint.py` | `secondary_endpoint_summary.csv` |
+| §3.8, Tables S8 and S9 | `secondary_endpoint.py`, `overlap_sets.py` | `secondary_endpoint_summary.csv`, `overlap_sets.csv` |
 | Figures 1, 2, 3 | `make_fig1_overview.py`, `make_fig2_flow.py`, `make_figures.py` | `Figure[123]_*.pdf` and `.svg` |
 | Supplementary S1–S10 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S10 |
 

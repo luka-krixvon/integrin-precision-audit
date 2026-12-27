@@ -12,6 +12,7 @@ r 掃描：相關誤差下的誤判率-門檻曲線
   σ ≈ CV（近似式，PROTOCOL §8.1 慣例）；n = 2
 """
 import csv, math, os
+from fractions import Fraction as _F
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "kapp2017_IC50_matrix.csv")
 T = [i / 4 for i in range(6, 41)]
@@ -27,7 +28,8 @@ def load():
             sd = row["sd_nM"].strip()
             if row["censored"] != "0" or sd in ("", "NA", "nan"):
                 continue
-            cells[(row["ligand"], row["integrin"])] = (float(row["ic50_nM"]), float(sd))
+            cells[(row["ligand"], row["integrin"])] = (float(row["ic50_nM"]), float(sd),
+                                                       row["ic50_nM"].strip())
     return cells
 
 
@@ -48,11 +50,12 @@ def pairs(cells, frame):
 def build(cells, pr, lam, r):
     ratio, mdr = [], []
     for k1, k2 in pr:
-        ic1, sd1 = cells[k1]; ic2, sd2 = cells[k2]
+        ic1, sd1, s1_s = cells[k1]; ic2, sd2, s2_s = cells[k2]
         s1, s2 = sd1 / ic1, sd2 / ic2                      # σ ≈ CV
         var = (s1 * s1 + s2 * s2 - 2 * r * s1 * s2) / N
         var = max(var, 0.0)
-        ratio.append(max(ic1, ic2) / min(ic1, ic2))
+        _hi, _lo = (s1_s, s2_s) if ic1 >= ic2 else (s2_s, s1_s)
+        ratio.append(float(_F(_hi) / _F(_lo)))  # 勘誤 2026-12-27：改用精確有理數比值，避免門檻邊界錯分
         mdr.append(math.exp(lam * math.sqrt(var)))
     return ratio, mdr
 

@@ -11,17 +11,12 @@ src = io.open(os.path.join(H, "SUPPLEMENTARY.md"), encoding="utf-8").read()
 T = [
  ("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24",
   "Supplementary material for *What can a published selectivity matrix resolve on its own terms?*"),
- ("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
-  "正文中三個說明性數字為人工填入，不在任何結果檔內：翻轉集與 10× 過嚴集的**交集 21 對**、"
-  "以及**各有 31 對**不在對方集合。這三個數字出自一次性的集合比對，該比對不在已存放的腳本內；"
-  "兩個集合本身可由 `secondary_endpoint.py` 與 `mdr_per_pair_P-sig.csv` 重建。",
+ ("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，輸出為 `overlap_sets.csv`。",
   "> Every value in the tables of this file is read from the result files by `build_supplementary.py`, "
   "which writes the Chinese master; `build_supplementary_en.py` then renders this English version from "
-  "it by a fixed string map. Both scripts are deposited. Three numbers in the prose were entered by hand "
-  "and are held in no result file: the **21 pairs** in the intersection of the reversal set and the "
-  "over-strict set at 10-fold, and the **31 pairs** unique to each. They come from a one-off set "
-  "comparison that is not among the deposited scripts; the two sets themselves can be rebuilt from "
-  "`secondary_endpoint.py` and `mdr_per_pair_P-sig.csv`."),
+  "it by a fixed string map. Both scripts are deposited. The overlap between the reversal set and the "
+  "over-strict set at 10-fold was entered by hand in earlier versions; since 2026-12-27 it is computed "
+  "by `overlap_sets.py`, which writes `overlap_sets.csv`."),
  ("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S10）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9 筆，見 `DEVIATIONS.md`。",
   "> Items marked **[frozen]** follow the protocol frozen before execution (hash prefixes in S10); items marked **[post-freeze]** were added afterwards and are entries 6, 7 and 9 of the deviations log."),
  ("## Table S1　逐對最小可偵測比值（MDR）的分布　**[凍結]**",
@@ -116,8 +111,11 @@ T = [
  ("| 20000 次 | 配體標籤在亞型內洗牌，保留邊際分布與量綱向量 |",
   "| 20,000 draws | ligand labels shuffled within each subtype, preserving the marginal distributions and the scale vector |"),
  ("| 同上 | — |", "| as above | - |"),
- ("> 翻轉的 52 對與 10× 門檻下的 52 對過嚴誤判（Table S2）**不是同一批配對**：交集 21 對，各有 31 對不在對方集合。兩個統計量在同一個 161 對母體上各自得到 52，是巧合。",
-  "> The 52 reversing pairs and the 52 over-strict misclassifications at the 10-fold threshold (Table S2) are **not the same pairs**: they share 21, and each set has 31 the other does not. Both statistics returning 52 on the same population of 161 pairs is a coincidence."),
+ ("> 翻轉的 52 對與 10× 門檻下的 51 對過嚴誤判（Table S2）**不是同一批配對**：交集 21 對，翻轉但未過嚴 31 對，過嚴但未翻轉 30 對。兩個集合落在同一個 161 對母體上，彼此沒有包含關係。",
+  "> The 52 reversing pairs and the 51 over-strict misclassifications at the 10-fold threshold "
+  "(Table S2) are **not the same pairs**: they share 21, 31 reverse without being over-strict, and 30 "
+  "are over-strict without reversing. The two sets are drawn from the same population of 161 pairs and "
+  "neither contains the other."),
  ("## Table S9　次要終點：720 排序窮舉天花板　**[凍結後新增]**",
   "## Table S9. Secondary endpoint: ranking ceilings over all 720 orderings **[post-freeze]**"),
  ("窮舉六個亞型的全部 720 個排序，取「單一全域效價排序能解釋的配對方向比例」的最大值。",
@@ -132,8 +130,8 @@ T = [
  ("| 平均（**機會地板**） |", "| Mean (**chance floor**) |"),
  ("| 95th 百分位 |", "| 95th percentile |"),
  ("| S-decl 天花板的單尾 p |", "| One-sided p for the S-decl ceiling |"),
- ("> 🔴 **這個統計量的機會地板不是 0.500 而是 0.589**，因為「720 個排序取最大值」本身就是極值統計量。不同時報它，0.7888 → 0.6584 的掉幅會被高估約一倍。",
-  "> **The chance floor for this statistic is 0.589, not 0.500**, because a maximum taken over 720 orderings is itself an extreme-value statistic. Reported without that floor, the fall from 0.7888 to 0.6584 is overstated roughly twofold."),
+ ("> 🔴 **這個統計量在獨立隨機方向下的平均值是 0.589 而不是 0.500**，因為「720 個排序取最大值」本身就是極值統計量；這是模擬平均，不是數學下界（2,000 次模擬的最低值為 0.5280）。該參照分布未保留同配體之間的相依性。",
+  "> **Under independent random directions the mean of this statistic is 0.589, not 0.500**, because a maximum taken over 720 orderings is itself an extreme-value statistic; this is a simulated mean, not a mathematical lower bound (the smallest of 2,000 draws was 0.5280). The reference distribution does not preserve the dependence among comparisons that share a ligand."),
  ("> **`PROTOCOL §6` 的排除規則只適用於 S-meas**：內標化合物在自己所屬亞型的 S-meas 量綱上恆為 1.0，那是建構產物不是量測，故排除 Cilengitide 的 αvβ3/αvβ5、αvβ3/α5β1、αvβ5/α5β1 與 RTDLDSLRT 的 αvβ6/αvβ8 共 4 對，全矩陣 n 由 161 降為 **157**、子集由 23 降為 **22**。S-raw 與 S-decl 不適用。正文採 §6 排除後的值。",
   "> **The exclusion rule applies to S-meas only**: a compound serving as the internal standard for a subtype takes the value 1.0 in that subtype by construction rather than by measurement, so the four such comparisons - Cilengitide for avb3/avb5, avb3/a5b1 and avb5/a5b1, and RTDLDSLRT for avb6/avb8 - are excluded in advance, reducing the full matrix from 161 to **157** pairs and the subset from 23 to **22**. S-raw and S-decl are unaffected. The main text reports the values with the exclusion applied."),
  ("## §S10　資料與程式清單", "## S10. Analysis files and hash prefixes"),

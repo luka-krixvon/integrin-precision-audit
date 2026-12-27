@@ -20,6 +20,7 @@ O-12 主要終點：誤判率對門檻的曲線
 不需網路、不需 GPU、不需額外套件。
 """
 import csv, math, itertools, statistics as st, os
+from fractions import Fraction as _F
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, "kapp2017_IC50_matrix.csv")
@@ -34,7 +35,8 @@ def load():
             except ValueError: continue
             sd = r.get("sd_nM", "").strip()
             cells[(r["ligand"], r["integrin"])] = dict(
-                ic=ic, sd=float(sd) if sd not in ("", "NA", "nan") else None,
+                ic=ic, ic_s=r["ic50_nM"].strip(),
+                sd=float(sd) if sd not in ("", "NA", "nan") else None,
                 cens=int(r["censored"]))
     return cells
 
@@ -53,7 +55,8 @@ def records(cells, frame, LAM):
     for ka, kb in pairs(cells, frame):
         c1, c2 = cells[ka], cells[kb]
         if c1["sd"] is None or c2["sd"] is None: continue
-        ratio = max(c1["ic"], c2["ic"]) / min(c1["ic"], c2["ic"])
+        _hi, _lo = (c1, c2) if c1["ic"] >= c2["ic"] else (c2, c1)
+        ratio = float(_F(_hi["ic_s"]) / _F(_lo["ic_s"]))  # 勘誤 2026-12-27：改用精確有理數比值，避免門檻邊界錯分
         s1, s2 = c1["sd"] / c1["ic"], c2["sd"] / c2["ic"]
         sp = math.sqrt((s1 * s1 + s2 * s2) / 2)
         out.append(dict(frame=frame, a="|".join(ka), b="|".join(kb),

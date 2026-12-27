@@ -20,6 +20,7 @@ O-12 §9 預先指定的敏感度分析（a–h）
 頭條判準為 P-sig（§5.1）。
 """
 import csv, math, os, sys
+from fractions import Fraction as _F
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -40,7 +41,8 @@ def load():
             except ValueError: continue
             sd = r["sd_nM"].strip()
             cells[(r["ligand"], r["integrin"])] = dict(
-                ic=ic, sd=float(sd) if sd not in ("", "NA", "nan") else None,
+                ic=ic, ic_s=r["ic50_nM"].strip(),
+                sd=float(sd) if sd not in ("", "NA", "nan") else None,
                 cens=int(r["censored"]), table=r["table"])
     return cells
 
@@ -79,7 +81,8 @@ def arrays(cells, pairs, crit, n, sigma="approx", sem=False):
         else:
             s1, s2 = cv1, cv2
         sp = math.sqrt((s1 * s1 + s2 * s2) / 2)
-        ratio.append(max(c1["ic"], c2["ic"]) / min(c1["ic"], c2["ic"]))
+        _hi, _lo = (c1, c2) if c1["ic"] >= c2["ic"] else (c2, c1)
+        ratio.append(float(_F(_hi["ic_s"]) / _F(_lo["ic_s"])))  # 勘誤 2026-12-27：改用精確有理數比值，避免門檻邊界錯分
         mdr.append(math.exp(lam * sp * math.sqrt(2 / n)))
     return np.array(ratio), np.array(mdr)
 
