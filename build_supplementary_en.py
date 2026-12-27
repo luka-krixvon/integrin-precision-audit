@@ -10,7 +10,10 @@ src = io.open(os.path.join(H, "SUPPLEMENTARY.md"), encoding="utf-8").read()
 
 T = [
  ("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24",
-  "Supplementary material for *What can a published selectivity matrix resolve on its own terms?*"),
+  "**Article.** What can a published selectivity matrix resolve on its own terms? A per-pair precision "
+  "audit of the RGD-binding integrin reference panel  \n**Journal.** In Silico Pharmacology  \n"
+  "**Author.** Teng-Ruei Chen, Krixvon, Taipei 100, Taiwan  \n"
+  "**Corresponding author.** Teng-Ruei Chen, ymchen.bi04g@g2.nctu.edu.tw"),
  ("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，輸出為 `overlap_sets.csv`。",
   "> Every value in the tables of this file is read from the result files by `build_supplementary.py`, "
   "which writes the Chinese master; `build_supplementary_en.py` then renders this English version from "

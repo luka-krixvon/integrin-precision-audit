@@ -43,7 +43,7 @@ Y0, H = .30, .50                      # 五個小圖共用的垂直位置
 W = .139                              # 小圖寬
 XS = [.045, .237, .429, .621, .813]   # 五站起點
 TITLES = ["A published matrix", "One difference", "Can it be resolved?",
-          "All 161 same-ligand pairs", "Every threshold"]
+          "All 161 same-ligand pairs", "35 thresholds"]
 
 def cap(x, t, sub, c=INK):
     fig.text(x + W/2, Y0 + H + .105, t, ha="center", va="bottom", fontsize=7.6,
@@ -115,6 +115,8 @@ cap(XS[3], TITLES[3], f"outlined wedge: above the\ndiagonal, below 3× —\nreso
 spine(XS[3] + W + .012, XS[4] - .012)
 ax = fig.add_axes([XS[4], Y0, W, H])
 ax.plot(T, rB, color="#9f1239", lw=1.3); ax.plot(T, rA, color="#1e3a8a", lw=1.3)
+ax.text(T[-1], rB[-1], " B", color="#9f1239", fontsize=6.2, va="center", weight="bold")
+ax.text(T[-1], rA[-1], " A", color="#1e3a8a", fontsize=6.2, va="center", weight="bold")
 for x, st in ((3, "--"), (10, ":")): ax.axvline(x, color=DISCARD, lw=.8, ls=st)
 ax.set_xlim(1.5, 10); ax.set_ylim(0, 45)
 ax.set_xticks([2, 5, 10]); ax.set_xticklabels(["2×", "5×", "10×"], fontsize=6.2)
@@ -122,7 +124,7 @@ ax.set_yticks([0, 20, 40]); ax.set_yticklabels(["0", "20", "40%"], fontsize=6.2)
 ax.tick_params(length=2, width=.6)
 ax.set_xlabel("threshold", fontsize=6.2, labelpad=1.5)
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
-cap(XS[4], TITLES[4], f"best case still {rA[int(np.argmin(rA))]:.2f}% wrong;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are discarded signal", DISCARD)
+cap(XS[4], TITLES[4], f"best of 35 still {rA[int(np.argmin(rA))]:.2f}% off;\nat 10× it is {rA[34]:.0f}%, of which\nall {n_os10} are discarded signal", DISCARD)
 
 fig.add_artist(Rectangle((.045, .035), .907, .001, color="#d1d5db", lw=0))
 fig.text(.5, -.035, "A fixed fold-change rule does not filter out noise here. It filters out signal.",

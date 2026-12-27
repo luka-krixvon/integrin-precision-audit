@@ -157,7 +157,8 @@ derived from it. That output is not shipped here because it is regenerated from 
     make_fig1_overview.py  make_fig2_flow.py  make_figures.py      Figures 1-3
     mdr_*.csv  null_*.csv  sensitivity_*.csv  r_scan_*.csv  secondary_endpoint_summary.csv
                                      the result files every table and figure is read from
-    Figure[123]_*.pdf  *.svg         the figures, byte-identical to those in the submission
+    Figure[123]_*.pdf  *.svg         the figures as submitted; redrawing them changes only embedded
+                                     timestamps and matplotlib's random element ids
     requirements.txt                 the versions the shipped results were produced with
 
 ## What is not in this repo
