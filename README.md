@@ -27,22 +27,24 @@ check fixed fold-change thresholds against that verdict.
 | comparisons | 161 | 1,267 |
 | median MDR (P-sig) | 1.89 | 1.81 |
 | misclassified by a 3-fold rule | 9.3% | 14.1% |
-| misclassified by a 10-fold rule | 32.3% | 39.0% |
+| misclassified by a 10-fold rule | 31.7% | 39.0% |
 
 What matters is which way those errors run. At both conventions almost every disagreement is a
-difference the reported precision can resolve, being called unselective: 15 of 15 and 52 of 52 in
+difference the reported precision can resolve, being called unselective: 15 of 15 and 51 of 51 in
 frame A, 178 of 179 and 494 of 494 in frame B. On this matrix these conventions discard
 selectivity far more often than they admit noise.
 
 ## Results
 
-**No fold-change threshold reproduces the per-pair verdict.** Sweeping the threshold across a grid,
-the best value still misclassifies several per cent: 4.35% at 2× in frame A under P-sig, 4.97% at
-1.75× in frame B.
+**No fold-change threshold reproduces the per-pair verdict.** Across the 35-point grid under
+P-sig, the best value still misclassifies several per cent: 4.35% in frame A, at 2× and 2.25×,
+which tie, and 4.97% at 1.75× in frame B. Off the grid a threshold can do slightly better — 2.095×
+gives 5 of 161 — but none reaches zero, because some resolvable ratios are smaller than some
+unresolvable ones.
 
-**The best threshold lands near the median MDR** (2× against 1.89; 1.75× against 1.81). A threshold
-tuned this way is therefore not independent evidence. It is a restatement of the precision
-distribution.
+**The best threshold lands near the median MDR** (1.89 in frame A; 1.81 in frame B). Where it lands
+depends on the observed ratios, on the MDR paired with each of them and on the grid examined, so
+that proximity is not independent evidence for any cutoff.
 
 **Where the evidence is weak, it is weak.** Three statistics were computed on each of four curves, giving twelve reported one-sided
 permutation p-values.
@@ -79,9 +81,9 @@ paper. `secondary_endpoint.py` reads it.
 > the column-name line are unchanged, byte for byte: the SHA-256 of those 205 non-comment lines is
 > `068d3dc8cd882c48a8f6d6114551b17905f5462f30a0a45aacc28d362ac3bcd5` before and after. The
 > whole-file SHA-256 recorded in `DEVIATIONS.md` (`497d034d…`, 16,080 bytes; `PROTOCOL.md` records
-> the MD5 of the same file)
-> therefore no longer matches the file shipped here (`842fa2f6…`, 16,116 bytes). The difference is
-> comment text.
+> the MD5 of the same file) therefore no longer matches the file shipped here. The header was
+> corrected once more on 2026-12-26 (deviation 13), so the file now hashes to `424af653…`,
+> 16,205 bytes. Every difference is comment text.
 
 ## Reproduce
 
@@ -105,6 +107,7 @@ produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; s
     python make_figures.py               # Figure 3
 
     python build_supplementary.py        # writes SUPPLEMENTARY.md from the result files
+    python build_supplementary_en.py     # writes the English Supplementary from that file
 
 Every script finds its inputs beside itself, so nothing needs editing first. `build_supplementary.py`
 writes a Chinese-language `SUPPLEMENTARY.md`; the English Supplementary submitted with the paper is
@@ -125,8 +128,10 @@ derived from it. That output is not shipped here because it is regenerated from 
 > way. The ratio is now formed from the source's decimal strings as an exact rational number. Four
 > counts change, all at thresholds no conclusion rests on: at 10-fold in the same-ligand frame,
 > 52 to 51 under P-sig and 44 to 43 under P-power; at 5-fold in the same-subtype frame, 328 to 327
-> and 260 to 259. Nothing else moves — not the per-pair MDRs, not the minimum of any curve, not any
-> 3-fold count, not the permutation nulls, not the bootstrap intervals.
+> and 260 to 259. The pointwise permutation band at those same thresholds shifts with them, and 235
+> rows of the per-pair files move in their last digit. Nothing else moves — not a single per-pair
+> MDR, not the minimum of any curve, not any 3-fold count, not the permutation summary statistics
+> or which of them clear their null, not the bootstrap intervals.
 >
 > `PROTOCOL.sha256` is left exactly as frozen, because a frozen record is evidence and is not edited
 > afterwards; `PROTOCOL.md` itself still matches it. `PROTOCOL_ERRATUM_20261227.sha256` covers the
@@ -138,7 +143,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 
     PROTOCOL.md  PROTOCOL.sha256     the analysis protocol, frozen 2026-12-24, and its hashes
     DEVIATIONS.md                    every change made after that freeze, with its justification
-    DISTRIBUTION.sha256              hashes of the 39 files it lists (see Reproduce)
+    DISTRIBUTION.sha256              hashes of the 44 files it lists (see Reproduce)
     kapp2017_IC50_matrix.csv         the transcribed source matrix (CC BY 4.0, see Data)
     si_assay_conditions.csv          per-subtype assay conditions, from the same paper
     compute_mdr_curve.py             frozen · per-pair MDR and the four curves
