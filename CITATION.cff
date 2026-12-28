@@ -13,8 +13,8 @@ authors:
     orcid: "https://orcid.org/0000-0001-8995-334X"
     affiliation: "Krixvon, Taipei, Taiwan"
 license: MIT
-version: "1.0.5"
-date-released: "2026-12-27"
+version: "1.0.6"
+date-released: "2026-12-28"
 doi: "10.5281/zenodo.25644151"
 identifiers:
   - type: doi

@@ -42,7 +42,7 @@ W("")
 W("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。"
   "翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，"
   "輸出為 `overlap_sets.csv`。")
-W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S15）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9、30–34 筆，見 `DEVIATIONS.md`。")
+W("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S16）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9、30–35 筆，見 `DEVIATIONS.md`。")
 W("")
 W("---")
 W("")
@@ -317,9 +317,46 @@ W("")
 W("Each panel shows the observed disagreement curve, the mean and pointwise 2.5–97.5% band of the 20,000-draw permutation null (Table S4; the band carries no simultaneous guarantee, "
   "and neighbouring thresholds are strongly dependent), and the analytic expectation of Table S14, which cannot be told apart from the simulated mean at the scale shown. The dotted line marks the median MDR.")
 W("")
+W("## Table S15. Unreported variation between runs **[post-freeze]**")
+W("")
+W("For cells measured in different runs with independent run effects, a between-run standard deviation τ that the source does not report adds 2τ^2^ to the variance of their log ratio; the scan treats every comparison this way. "
+  "In one run the effect cancels, and a non-negative correlation ρ between run effects gives an effective τ√(1 − ρ), no greater than τ (deviation 35). τ is in log10 units. "
+  "**WS**: the Welch–Satterthwaite critical value, with the reported dispersion keeping its two degrees of freedom and τ treated as known (for P-power, the noncentrality giving 80% power at the effective degrees of freedom). "
+  "**Frozen**: λ held at its frozen value, as in the correlated-error scan; it cannot give a smaller MDR. "
+  "At τ = 0 both reproduce the frozen per-pair MDRs and curve counts exactly. The design, including the reference values 0.17 and 0.22, was hashed before the scan was run.")
+W("")
+W("| Criterion | Frame | Critical value | Reversal at 3× (τ) | Over-strict / over-permissive there | Reversal at 10× (τ) | Over-strict / over-permissive there |")
+W("|---|---|---|---|---|---|---|")
+_bs = _rows("between_run_summary.csv")
+for crit in ("P-sig", "P-power"):
+    for fr in ("A", "B"):
+        for rule, lab in (("WS", "WS"), ("fixed", "Frozen")):
+            rv = {int(r["threshold"]): r for r in _bs if r["kind"] == "reversal" and r["crit"] == crit and r["frame"] == fr and r["rule"] == rule}
+            assert all(rv[T]["stays_reversed"] == "True" for T in (3, 10))
+            W(f"| {crit} | {fr} | {lab} | **{rv[3]['tau_log10']}** | {rv[3]['strict']} / {rv[3]['loose']} | **{rv[10]['tau_log10']}** | {rv[10]['strict']} / {rv[10]['loose']} |")
+W("")
+W("| Criterion | Frame | Critical value | τ | MDR, 10th–90th percentile | 3×: over-strict / over-permissive | 10×: over-strict / over-permissive | Smallest disagreement at any threshold | Threshold(s) attaining it |")
+W("|---|---|---|---|---|---|---|---|---|")
+_bsc = _rows("between_run_scan.csv")
+for crit in ("P-sig", "P-power"):
+    for fr in ("A", "B"):
+        for rule, lab in (("WS", "WS"), ("fixed", "Frozen")):
+            for tau in ("0.000", "0.055", "0.170", "0.220"):
+                r = next(x for x in _bsc if x["crit"] == crit and x["frame"] == fr and x["rule"] == rule and x["tau_log10"] == tau)
+                W(f"| {crit} | {fr} | {lab} | {float(tau):g} | {float(r['mdr_p10']):.2f}–{float(r['mdr_p90']):.2f} | {r['strict_3']} / {r['loose_3']} | {r['strict_10']} / {r['loose_10']} "
+                  f"| {r['cont_min']} ({float(r['cont_min_pct']):.2f}%) | {r['cont_argmin'].replace('inf', '∞')} |")
+W("")
+W("> Reversal is the smallest τ on the 0.001 grid at which over-permissive disagreements outnumber over-strict ones; on every curve it persists to τ = 0.6. "
+  "Under WS a small τ first lowers the MDR (main-text Figure 4c), because it adds degrees of freedom faster than variance, so the over-strict counts rise before they fall. "
+  "The reference values τ = 0.17 and 0.22 are the pIC50 standard deviations reported for two in-house enzyme-assay standards by Kalliokoski et al. (2013). They provide possible scales for the shift between plates if the referencing did not rescale each plate, but may include within-run variation and so may overstate the between-run component in those assays. "
+  "τ = 0.055 is the matrix's median dispersion for a single determination: if the referencing did rescale each plate, the error of a plate's internal standard measured as precisely as the matrix's cells; this reference value was chosen after the scan. "
+  "The source references every IC50 to an internal standard on the same plate but says neither how nor which cells shared a plate.")
+W("")
+W("> The scan is drawn in main-text Figure 4.")
+W("")
 W("---")
 W("")
-W("## §S15　資料與程式清單")
+W("## §S16　資料與程式清單")
 W("")
 W("> 本節共三套雜湊清單，用途不同：**`PROTOCOL.sha256`** 是 2026-12-24 的凍結紀錄，"
   "保留原樣作為證據，其中 `PROTOCOL.md` 本體至今仍相符，五個結果檔因偏離第 11、27 筆而不符；"
@@ -345,6 +382,8 @@ for s, d in [("`permutation_null.py`", "Table S4、`null_band_*.csv`"),
              ("`overlap_sets.py`", "Table S8 的交集與兩個差集、`overlap_sets.csv`（輸入 `mdr_per_pair_P-sig.csv`、`kapp2017_IC50_matrix.csv`、`si_assay_conditions.csv`；偏離第 28 筆）"),
              ("`post_freeze_extensions.py`", "**Tables S10 to S14** and `ext_*.csv` (deviations 30 to 34)"),
              ("`make_figS1.py`", "**Figure S1**"),
+             ("`between_run_scan.py`", "**Table S15**, `between_run_scan.csv` and `between_run_summary.csv` (deviation 35)"),
+             ("`make_fig45_20261228.py`", "main-text **Figures 4 and 5** and `cv_threshold_equivalence.csv` (deviations 29 and 35)"),
              ("`build_supplementary.py`", "本檔的中文母版"),
              ("`build_supplementary_en.py`", "本檔（由中文母版譯出）")]:
     W(f"| {s} | {d} |")

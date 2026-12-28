@@ -4,3 +4,4 @@
 numpy==2.2.6
 pandas==3.0.3
 matplotlib==3.10.9
+scipy==1.14.1        # between_run_scan.py and make_fig45_20261228.py only

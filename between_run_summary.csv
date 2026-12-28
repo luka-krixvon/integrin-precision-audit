@@ -1,0 +1,49 @@
+kind,rule,crit,frame,threshold,tau_log10,strict,loose,stays_reversed,cont_min,cont_min_pct,cont_argmin
+reversal,WS,P-sig,A,3,0.158,0,1,True,,,
+reversal,WS,P-sig,A,10,0.360,0,1,True,,,
+reference,WS,P-sig,A,3,0.170,0,3,,1,0.62,"(3.0455, 3.2745]"
+reference,WS,P-sig,A,10,0.170,33,0,,1,0.62,"(3.0455, 3.2745]"
+reference,WS,P-sig,A,3,0.220,0,13,,0,0.0,"(4.1497, 4.2336]"
+reference,WS,P-sig,A,10,0.220,23,0,,0,0.0,"(4.1497, 4.2336]"
+reversal,WS,P-sig,B,3,0.163,5,6,True,,,
+reversal,WS,P-sig,B,10,0.357,0,1,True,,,
+reference,WS,P-sig,B,3,0.170,0,13,,4,0.32,"(3.0649, 3.0800]; (3.1019, 3.1405]"
+reference,WS,P-sig,B,10,0.170,304,0,,4,0.32,"(3.0649, 3.0800]; (3.1019, 3.1405]"
+reference,WS,P-sig,B,3,0.220,0,106,,7,0.55,"(4.1017, 4.1558]; (4.1622, 4.1667]; (4.2157, 4.2451]; (4.2903, 4.3137]"
+reference,WS,P-sig,B,10,0.220,211,0,,7,0.55,"(4.1017, 4.1558]; (4.1622, 4.1667]; (4.2157, 4.2451]; (4.2903, 4.3137]"
+reversal,WS,P-power,A,3,0.107,0,1,True,,,
+reversal,WS,P-power,A,10,0.249,0,1,True,,,
+reference,WS,P-power,A,3,0.170,0,18,,2,1.24,"(4.9438, 5.0000]"
+reference,WS,P-power,A,10,0.170,18,0,,2,1.24,"(4.9438, 5.0000]"
+reference,WS,P-power,A,3,0.220,0,28,,0,0.0,"(7.5610, 8.1654]"
+reference,WS,P-power,A,10,0.220,8,0,,0,0.0,"(7.5610, 8.1654]"
+reversal,WS,P-power,B,3,0.107,7,9,True,,,
+reversal,WS,P-power,B,10,0.249,0,1,True,,,
+reference,WS,P-power,B,3,0.170,0,157,,11,0.87,"(5.0349, 5.0545]"
+reference,WS,P-power,B,10,0.170,160,0,,11,0.87,"(5.0349, 5.0545]"
+reference,WS,P-power,B,3,0.220,0,267,,5,0.39,"(7.6727, 7.7413]"
+reference,WS,P-power,B,10,0.220,50,0,,5,0.39,"(7.6727, 7.7413]"
+reversal,fixed,P-sig,A,3,0.063,2,3,True,,,
+reversal,fixed,P-sig,A,10,0.156,2,3,True,,,
+reference,fixed,P-sig,A,3,0.170,0,43,,1,0.62,"(11.7027, 11.9600]"
+reference,fixed,P-sig,A,10,0.170,0,7,,1,0.62,"(11.7027, 11.9600]"
+reference,fixed,P-sig,A,3,0.220,0,66,,1,0.62,"(22.4561, 22.6316]"
+reference,fixed,P-sig,A,10,0.220,0,30,,1,0.62,"(22.4561, 22.6316]"
+reversal,fixed,P-sig,B,3,0.062,13,17,True,,,
+reversal,fixed,P-sig,B,10,0.160,2,6,True,,,
+reference,fixed,P-sig,B,3,0.170,0,340,,7,0.55,"(11.5217, 11.7500]"
+reference,fixed,P-sig,B,10,0.170,0,23,,7,0.55,"(11.5217, 11.7500]"
+reference,fixed,P-sig,B,3,0.220,0,480,,6,0.47,"(22.9412, 23.0769]"
+reference,fixed,P-sig,B,10,0.220,0,163,,6,0.47,"(22.9412, 23.0769]"
+reversal,fixed,P-power,A,3,0.042,2,3,True,,,
+reversal,fixed,P-power,A,10,0.114,2,3,True,,,
+reference,fixed,P-power,A,3,0.170,0,72,,1,0.62,"(27.8261, 28.1333]"
+reference,fixed,P-power,A,10,0.170,0,36,,1,0.62,"(27.8261, 28.1333]"
+reference,fixed,P-power,A,3,0.220,0,90,,0,0.0,"(62.1053, 62.6667]"
+reference,fixed,P-power,A,10,0.220,0,54,,0,0.0,"(62.1053, 62.6667]"
+reversal,fixed,P-power,B,3,0.036,32,34,True,,,
+reversal,fixed,P-power,B,10,0.118,5,9,True,,,
+reference,fixed,P-power,B,3,0.170,0,497,,9,0.71,"(24.4444, 24.5902]; (25.0265, 25.3293]"
+reference,fixed,P-power,B,10,0.170,0,180,,9,0.71,"(24.4444, 24.5902]; (25.0265, 25.3293]"
+reference,fixed,P-power,B,3,0.220,0,624,,3,0.24,"(63.0952, 63.5135]"
+reference,fixed,P-power,B,10,0.220,0,307,,3,0.24,"(63.0952, 63.5135]"

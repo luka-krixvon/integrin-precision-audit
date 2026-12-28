@@ -11,7 +11,7 @@ src = io.open(os.path.join(H, "SUPPLEMENTARY.md"), encoding="utf-8").read()
 T = [
  ("**O-12｜整合素選擇性基準的逐對可解析度**　生成日 2026-12-24",
   "**Article.** What can a published selectivity matrix resolve on its own terms? A per-pair precision "
-  "audit of the RGD-binding integrin reference panel  \n**Journal.** In Silico Pharmacology  \n"
+  "audit of the RGD-binding integrin reference panel  \n**Journal.** Journal of Computer-Aided Molecular Design  \n"
   "**Author.** Teng-Ruei Chen, Krixvon, Taipei 100, Taiwan  \n"
   "**Corresponding author.** Teng-Ruei Chen, ymchen.bi04g@g2.nctu.edu.tw"),
  ("> 本檔的表格數值全部由 `build_supplementary.py` 從結果 CSV 讀出。翻轉集與 10× 過嚴集的重疊數字原為人工一次性比對，2026-12-27 已改由 `overlap_sets.py` 計算，輸出為 `overlap_sets.csv`。",
@@ -20,8 +20,8 @@ T = [
   "it by a fixed string map. Both scripts are deposited. The overlap between the reversal set and the "
   "over-strict set at 10-fold was entered by hand in earlier versions; since 2026-12-27 it is computed "
   "by `overlap_sets.py`, which writes `overlap_sets.csv`."),
- ("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S15）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9、30–34 筆，見 `DEVIATIONS.md`。",
-  "> Items marked **[frozen]** follow the frozen protocol (hash prefixes in S15); items marked **[post-freeze]** were added afterwards and are entries 6, 7, 9 and 30–34 of the deviations log."),
+ ("> 🔒 標 **[凍結]** 者出自 `PROTOCOL.md` v2（雜湊前綴見 §S16）；標 **[凍結後新增]** 者為偏離紀錄第 6、7、9、30–35 筆，見 `DEVIATIONS.md`。",
+  "> Items marked **[frozen]** follow the frozen protocol (hash prefixes in S16); items marked **[post-freeze]** were added afterwards and are entries 6, 7, 9, 28 and 30–35 of the deviations log."),
  ("## Table S1　逐對最小可偵測比值（MDR）的分布　**[凍結]**",
   "## Table S1. Distribution of the per-pair minimum detectable ratio (MDR) **[frozen]**"),
  ("完整逐對資料見 `mdr_per_pair_P-sig.csv` 與 `mdr_per_pair_P-power.csv`（欄位：`frame`, `a`, `b`, `ratio`, `mdr`）。",
@@ -31,7 +31,7 @@ T = [
  ("> **低於 MDR** ＝ 觀測比值小於該配對 MDR 的對數，即該配對的差異小到連自己回報的離散度都分辨不出；`PROTOCOL.md` 第 214、230 行要求兩套判準都報。",
   "> **Below MDR** is the number of pairs whose observed ratio falls short of their own MDR: the "
   "difference is too small to be told from none by the dispersion the source itself reports. "
-  "`PROTOCOL.md` lines 214 and 230 require this count under both criteria."),
+  "`PROTOCOL.md` line 230 requires this count under both criteria."),
  ("> 框架 A ＝ 同配體跨亞型（n = 161）；框架 B ＝ 同亞型跨配體（n = 1267）。",
   "> Frame A = same ligand, different subtypes (n = 161); frame B = same subtype, different ligands (n = 1267)."),
  ("> 框架 C（恰一格設限）**不適用**：89 個設限格**全部沒有 sd**，無從估 MDR（`DEVIATIONS.md` 第 4 筆）。",
@@ -137,8 +137,8 @@ T = [
   "> **Under independent random directions the mean of this statistic is 0.589, not 0.500**, because a maximum taken over 720 orderings is itself an extreme-value statistic; this is a simulated mean, not a mathematical lower bound (the smallest of 2,000 draws was 0.5280). The reference distribution does not preserve the dependence among comparisons that share a ligand."),
  ("> **`PROTOCOL §6` 的排除規則只適用於 S-meas**：內標化合物在自己所屬亞型的 S-meas 量綱上恆為 1.0，那是建構產物不是量測，故排除 Cilengitide 的 αvβ3/αvβ5、αvβ3/α5β1、αvβ5/α5β1 與 RTDLDSLRT 的 αvβ6/αvβ8 共 4 對，全矩陣 n 由 161 降為 **157**、子集由 23 降為 **22**。S-raw 與 S-decl 不適用。正文採 §6 排除後的值。",
   "> **The exclusion rule applies to S-meas only**: a compound serving as the internal standard for a subtype takes the value 1.0 in that subtype by construction rather than by measurement, so the four such comparisons - Cilengitide for avb3/avb5, avb3/a5b1 and avb5/a5b1, and RTDLDSLRT for avb6/avb8 - are excluded in advance, reducing the full matrix from 161 to **157** pairs and the subset from 23 to **22**. S-raw and S-decl are unaffected. The main text reports the values with the exclusion applied."),
- ("## §S15　資料與程式清單", "## S15. Analysis files and hash prefixes"),
- ('> 本節共三套雜湊清單，用途不同：**`PROTOCOL.sha256`** 是 2026-12-24 的凍結紀錄，保留原樣作為證據，其中 `PROTOCOL.md` 本體至今仍相符，五個結果檔因偏離第 11、27 筆而不符；**`PROTOCOL_ERRATUM_20261227.sha256`** 驗證勘誤後的現行輸入、程式與結果（24 個檔）；**`DISTRIBUTION.sha256`** 驗證公開資料包收到的每一個檔。更正前的檔案另存於勘誤目錄，附獨立清單。', '> Three hash manifests appear here, with different jobs. **`PROTOCOL.sha256`** is the record frozen on 24 December 2026, kept unaltered as evidence: `PROTOCOL.md` itself still matches it, while five result files no longer do, under deviations 11 and 27. **`PROTOCOL_ERRATUM_20261227.sha256`** verifies the current inputs, scripts and results after that erratum (24 files). **`DISTRIBUTION.sha256`** verifies every file in the public package. The pre-correction files are kept separately, with a manifest of their own.'),
+ ("## §S16　資料與程式清單", "## S16. Analysis files and hash prefixes"),
+ ('> 本節共三套雜湊清單，用途不同：**`PROTOCOL.sha256`** 是 2026-12-24 的凍結紀錄，保留原樣作為證據，其中 `PROTOCOL.md` 本體至今仍相符，五個結果檔因偏離第 11、27 筆而不符；**`PROTOCOL_ERRATUM_20261227.sha256`** 驗證勘誤後的現行輸入、程式與結果（24 個檔）；**`DISTRIBUTION.sha256`** 驗證公開資料包收到的每一個檔。更正前的檔案另存於勘誤目錄，附獨立清單。', '> Three hash manifests appear here, with different jobs. **`PROTOCOL.sha256`** is the record frozen on 24 December 2026, kept unaltered as evidence: `PROTOCOL.md` itself still matches it, while the analysis script and four result files no longer do, under deviations 11 and 27. **`PROTOCOL_ERRATUM_20261227.sha256`** verifies the current inputs, scripts and results after that erratum (24 files). **`DISTRIBUTION.sha256`** verifies every file in the public package except itself. The pre-correction files are kept separately, with a manifest of their own.'),
  ("### 凍結檔（`PROTOCOL.sha256`，SHA-256）", "### Files in the frozen protocol record of 2026-12-24 (SHA-256)"),
  ("| 檔案 | 雜湊（前 16 碼） |", "| File | Hash (first 16 characters) |"),
  ("### 凍結後新增（不在凍結雜湊內，見 `DEVIATIONS.md`）",

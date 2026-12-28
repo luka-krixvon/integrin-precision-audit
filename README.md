@@ -35,6 +35,9 @@ frame A, 178 of 179 and 494 of 494 in frame B. Read from the side of the label, 
 frame-A comparisons a 3-fold rule calls unselective clear their own MDR, and 51 of the 72 at
 10-fold do.
 
+Both statements take the reported dispersion as the whole error of each comparison. How far they
+survive variation between runs that the source does not report is the last paragraph of Results.
+
 ## Results
 
 **No fold-change threshold reproduces the per-pair verdict.** Across the 35-point grid under
@@ -70,6 +73,19 @@ GPCR binding data, the 3× disagreement in frame B under P-sig rises from 14.1% 
 sixteen combinations of criterion, frame and correlation in Table S7, the smallest disagreement on
 the extended threshold grid is 2.48%.
 
+**Unreported variation between runs could.** The reported dispersion is a spread of duplicates.
+The source referenced every IC50 to an internal standard on the same plate but does not say how,
+or which cells shared a plate. A post-freeze scan (deviation 35) adds a between-run standard
+deviation τ, treating the two cells of every comparison as measured in different runs with
+independent run effects; its design was written and hashed before it was run. Under P-sig the
+disagreement stays predominantly over-strict for τ up to 0.055 log10 units, the matrix's median
+dispersion for a single determination, a reference value added after the scan. At τ = 0.17 and
+0.22, the pIC50 standard deviations reported for two enzyme-assay standards measured repeatedly in
+one laboratory (Kalliokoski et al. 2013), the 3× direction reverses under both critical values,
+and under P-sig a single threshold, chosen separately for each frame, reference value and critical
+value, reproduces the per-pair verdict for all but at most 0.62% of comparisons (Table S15,
+Figure 4).
+
 ## Data
 
 `kapp2017_IC50_matrix.csv` holds the two tables of Kapp et al. (2017), *Sci Rep* 7:39805
@@ -96,9 +112,10 @@ paper. `secondary_endpoint.py` reads it.
 
 ## Reproduce
 
-Python 3.11 with `numpy`, `pandas` and `matplotlib`. Nothing else. The results shipped here were
-produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; see
-`requirements.txt`.
+Python 3.11 with `numpy`, `pandas` and `matplotlib`, plus `scipy` for `between_run_scan.py` and `make_fig45_20261228.py`.
+Nothing else. The results shipped here were produced with Python 3.11.15, numpy 2.2.6,
+pandas 3.0.3, matplotlib 3.10.9 and scipy 1.14.1; see `requirements.txt`. Figures 2 and 3 are set
+in Arial, and their script stops rather than substitute another font.
 
     shasum -a 256 -c DISTRIBUTION.sha256   # every deposited file except the list itself
     shasum -a 256 -c PROTOCOL_ERRATUM_20261227.sha256   # the current files, after the erratum below
@@ -111,11 +128,12 @@ produced with Python 3.11.15, numpy 2.2.6, pandas 3.0.3 and matplotlib 3.10.9; s
     python secondary_endpoint.py         # Tables S8 and S9
     python overlap_sets.py               # the set overlaps quoted in Table S8
     python post_freeze_extensions.py     # Tables S10-S14 (post-freeze, deviations 30-34)
+    python between_run_scan.py           # Table S15 (post-freeze, deviation 35)
 
     python make_fig1_overview.py         # Figure 1
-    python make_fig2_flow.py             # Figure 2
-    python make_figures.py               # Figure 3
+    python make_fig23_20261227.py --write  # Figures 2 and 3 (without --write it only renders in memory)
     python make_figS1.py                 # Figure S1 (needs post_freeze_extensions.py first)
+    python make_fig45_20261228.py        # Figures 4 and 5, cv_threshold_equivalence.csv (needs between_run_scan.py first)
 
     python build_supplementary.py        # writes SUPPLEMENTARY.md from the result files
     python build_supplementary_en.py     # writes the English Supplementary from that file
@@ -154,7 +172,7 @@ derived from it. That output is not shipped here because it is regenerated from 
 
     PROTOCOL.md  PROTOCOL.sha256     the analysis protocol, frozen 2026-12-24, and its hashes
     DEVIATIONS.md                    every change made after that freeze, with its justification
-    DISTRIBUTION.sha256              hashes of the 54 files it lists (see Reproduce)
+    DISTRIBUTION.sha256              hashes of the 64 files it lists (see Reproduce)
     kapp2017_IC50_matrix.csv         the transcribed source matrix (CC BY 4.0, see Data)
     si_assay_conditions.csv          per-subtype assay conditions, from the same paper
     compute_mdr_curve.py             frozen · per-pair MDR and the four curves
@@ -163,14 +181,20 @@ derived from it. That output is not shipped here because it is regenerated from 
     r_scan.py                        post-freeze · correlated-error scan (deviation 7)
     overlap_sets.py                  post-freeze · set overlaps for Table S8 (deviation 28)
     post_freeze_extensions.py        post-freeze · Tables S10-S14 (deviations 30-34)
+    between_run_scan.py              post-freeze · between-run variation scan, Table S15 (deviation 35)
+    敏感度分析_跨次變異_設計_20261227.md  and  .sha256
+                                     the design of that scan, in Chinese, written and hashed before it
+                                     was run; shipped unedited, because its hash is the record
     secondary_endpoint.py            post-freeze · scale-dependence of the ranking
     build_supplementary.py           regenerates the Supplementary tables from the result files
     build_supplementary_en.py        renders the English Supplementary from that output
-    make_fig1_overview.py  make_fig2_flow.py  make_figures.py      Figures 1-3
+    make_fig1_overview.py  make_fig23_20261227.py                  Figures 1-3
+    make_fig45_20261228.py           post-freeze · Figures 4 and 5 (deviations 29 and 35)
     make_figS1.py                    Figure S1
     mdr_*.csv  null_*.csv  sensitivity_*.csv  r_scan_*.csv  secondary_endpoint_summary.csv  ext_*.csv
+    between_run_*.csv  cv_threshold_equivalence.csv
                                      the result files every table and figure is read from
-    Figure[123]_*.pdf  FigureS1_*.pdf  *.svg
+    Figure[1-5]_*.pdf  FigureS1_*.pdf  *.svg
                                      the figures as submitted; redrawing them changes only embedded
                                      timestamps and matplotlib's random element ids
     requirements.txt                 the versions the shipped results were produced with
@@ -182,20 +206,25 @@ derived from it. That output is not shipped here because it is regenerated from 
   be established that the values had been read by a person rather than by a model. Nothing from it
   is reported in the paper and its working files are not shipped. See the end of `DEVIATIONS.md`.
 - Full texts of the cited literature, which are under copyright.
+- The working notes that the deviation-35 design file refers to by path: an internal review note and
+  the full text of Kalliokoski et al. (2013). The design file names them as they stood when it was
+  hashed.
 
 ## Map to the paper
 
 | Paper element | Produced by | Numbers live in |
 |---|---|---|
-| Table 1, Figure 3, §3.1–3.4 | `compute_mdr_curve.py` | `mdr_curve_*.csv`, `mdr_per_pair_*.csv` |
+| Table 3, Figure 3, §3.1–3.4 | `compute_mdr_curve.py` | `mdr_curve_*.csv`, `mdr_per_pair_*.csv` |
 | §3.5, Table S4 | `permutation_null.py` | `null_summary.csv`, `null_band_*.csv` |
 | §3.6, Tables S5 and S5b | `sensitivity.py` | `sensitivity_summary.csv`, `sensitivity_bootstrap.csv` |
 | §3.7, Tables S6 and S7 | `r_scan.py` | `r_scan_summary.csv`, `r_scan_extended.csv` |
 | §3.8, Tables S8 and S9 | `secondary_endpoint.py`, `overlap_sets.py` | `secondary_endpoint_summary.csv`, `overlap_sets.csv` |
 | §3.3–3.5, §3.7, Tables S10–S14 | `post_freeze_extensions.py` | `ext_*.csv` |
-| Figures 1, 2, 3 | `make_fig1_overview.py`, `make_fig2_flow.py`, `make_figures.py` | `Figure[123]_*.pdf` and `.svg` |
+| §3.7, Table S15, Figure 4 | `between_run_scan.py`, `make_fig45_20261228.py` | `between_run_scan.csv`, `between_run_summary.csv` |
+| §4.3, Figure 5 | `make_fig45_20261228.py` | `cv_threshold_equivalence.csv` |
+| Figures 1–5 | `make_fig1_overview.py`, `make_fig23_20261227.py`, `make_fig45_20261228.py` | `Figure[1-5]_*.pdf` and `.svg` |
 | Figure S1 | `make_figS1.py` | `FigureS1_null_bands.pdf` and `.svg` |
-| Supplementary S1–S15 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S15 |
+| Supplementary S1–S16 | `build_supplementary.py`, then `build_supplementary_en.py` | all of the above, plus `PROTOCOL.sha256` for S16 |
 
 ## Citation
 
